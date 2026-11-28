@@ -14,7 +14,7 @@ MINE = {
     "title": "there's nothing...",
     "artist": "呀沙係",
     "credits": "詞曲、編曲、演出：呀沙係",
-    "features": ["錄音"],
+    "features": ["聲音", "文字", "照片", "塗鴉", "錄音重點", "疊錄", "效果器", "自訂按法"],  # 2026-11-25：範本補成完整示範（＝App manifest 的 features）
     "seconds": 30,
     "cover": "assets/templates/theres-nothing.jpg",
     "preview": "assets/templates/theres-nothing-preview.m4a",
