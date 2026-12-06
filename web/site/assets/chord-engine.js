@@ -5,7 +5,7 @@
       __defProp(target, name2, { get: all4[name2], enumerable: true });
   };
 
-  // node_modules/@tonaljs/pitch/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/pitch/dist/index.mjs
   function isNamedPitch(src) {
     return src !== null && typeof src === "object" && "name" in src && typeof src.name === "string" ? true : false;
   }
@@ -41,7 +41,7 @@
     return i < 0 ? 7 + i : i;
   }
 
-  // node_modules/@tonaljs/pitch-interval/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/pitch-interval/dist/index.mjs
   var fillStr = (s, n) => Array(Math.abs(n) + 1).join(s);
   var NoInterval = Object.freeze({
     empty: true,
@@ -146,7 +146,7 @@
     }
   }
 
-  // node_modules/@tonaljs/pitch-note/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/pitch-note/dist/index.mjs
   var fillStr2 = (s, n) => Array(Math.abs(n) + 1).join(s);
   var NoNote = Object.freeze({
     empty: true,
@@ -230,7 +230,7 @@
     return oct || oct === 0 ? pc + oct : pc;
   }
 
-  // node_modules/@tonaljs/pitch-distance/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/pitch-distance/dist/index.mjs
   function transpose(noteName, intervalName) {
     const note2 = note(noteName);
     const intervalCoord = Array.isArray(intervalName) ? intervalName : interval(intervalName).coord;
@@ -265,7 +265,7 @@
     return coordToInterval([fifths, octs], forceDescending).name;
   }
 
-  // node_modules/@tonaljs/chord/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/chord/dist/index.mjs
   var dist_exports = {};
   __export(dist_exports, {
     chord: () => chord,
@@ -283,7 +283,7 @@
     transpose: () => transpose2
   });
 
-  // node_modules/@tonaljs/collection/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/collection/dist/index.mjs
   function rotate(times, arr) {
     const len = arr.length;
     const n = (times % len + len) % len;
@@ -293,7 +293,7 @@
     return arr.filter((n) => n === 0 || n);
   }
 
-  // node_modules/@tonaljs/pcset/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/pcset/dist/index.mjs
   var EmptyPcset = {
     empty: true,
     name: "",
@@ -392,7 +392,7 @@
     return binary.join("");
   }
 
-  // node_modules/@tonaljs/chord-type/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/chord-type/dist/index.mjs
   var CHORDS = [
     // ==Major==
     ["1P 3M 5P", "major", "M ^  maj"],
@@ -572,7 +572,7 @@
   );
   dictionary.sort((a, b) => a.setNum - b.setNum);
 
-  // node_modules/@tonaljs/chord-detect/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/chord-detect/dist/index.mjs
   var namedSet = (notes2) => {
     const pcToName = notes2.reduce((record, n) => {
       const chroma3 = note(n).chroma;
@@ -646,7 +646,7 @@
     return found;
   }
 
-  // node_modules/@tonaljs/interval/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/interval/dist/index.mjs
   var IQ = "P m M m M P d P m M m M".split(" ");
   var add2 = combinator((a, b) => [a[0] + b[0], a[1] + b[1]]);
   var subtract = combinator((a, b) => [a[0] - b[0], a[1] - b[1]]);
@@ -661,7 +661,7 @@
     };
   }
 
-  // node_modules/@tonaljs/scale-type/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/scale-type/dist/index.mjs
   var SCALES = [
     // Basic scales
     ["1P 2M 3M 5P 6M", "major pentatonic", "pentatonic"],
@@ -838,7 +838,7 @@
     ([ivls, name2, ...aliases]) => add3(ivls.split(" "), name2, aliases)
   );
 
-  // node_modules/@tonaljs/chord/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/chord/dist/index.mjs
   var NoChord = {
     empty: true,
     name: "",
@@ -989,7 +989,7 @@
     chord
   };
 
-  // node_modules/@tonaljs/duration-value/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/duration-value/dist/index.mjs
   var DATA = [
     [
       0.125,
@@ -1025,7 +1025,7 @@
     });
   }
 
-  // node_modules/@tonaljs/key/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/key/dist/index.mjs
   var dist_exports3 = {};
   __export(dist_exports3, {
     default: () => index_default3,
@@ -1036,7 +1036,7 @@
     minorKeyChords: () => minorKeyChords
   });
 
-  // node_modules/@tonaljs/note/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/note/dist/index.mjs
   var dist_exports2 = {};
   __export(dist_exports2, {
     accidentals: () => accidentals,
@@ -1071,7 +1071,7 @@
     transposeOctaves: () => transposeOctaves
   });
 
-  // node_modules/@tonaljs/midi/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/midi/dist/index.mjs
   var L2 = Math.log(2);
   var L440 = Math.log(440);
   function freqToMidi(freq2) {
@@ -1092,7 +1092,7 @@
     return pc + o;
   }
 
-  // node_modules/@tonaljs/note/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/note/dist/index.mjs
   var NAMES = ["C", "D", "E", "F", "G", "A", "B"];
   var toName = (n) => n.name;
   var onlyNotes = (array) => array.map(note).filter((n) => !n.empty);
@@ -1215,7 +1215,7 @@
     enharmonic
   };
 
-  // node_modules/@tonaljs/roman-numeral/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/roman-numeral/dist/index.mjs
   var NoRomanNumeral = { empty: true, name: "", chordType: "" };
   var cache4 = {};
   function get6(src) {
@@ -1255,7 +1255,7 @@
     };
   }
 
-  // node_modules/@tonaljs/key/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/key/dist/index.mjs
   var Empty = Object.freeze([]);
   var NoKey = {
     type: "major",
@@ -1472,7 +1472,7 @@
   }
   var index_default3 = { majorKey, majorTonicFromKeySignature, minorKey };
 
-  // node_modules/@tonaljs/mode/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/mode/dist/index.mjs
   var MODES = [
     [0, 2773, 0, "ionian", "", "Maj7", "major"],
     [1, 2902, 2, "dorian", "m", "m7"],
@@ -1533,7 +1533,7 @@
   var triads = chords(MODES.map((x) => x[4]));
   var seventhChords = chords(MODES.map((x) => x[5]));
 
-  // node_modules/@tonaljs/progression/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/progression/dist/index.mjs
   var dist_exports4 = {};
   __export(dist_exports4, {
     default: () => index_default4,
@@ -1556,7 +1556,7 @@
   }
   var index_default4 = { fromRomanNumerals, toRomanNumerals };
 
-  // node_modules/@tonaljs/voice-leading/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/voice-leading/dist/index.mjs
   var topNoteDiff = (voicings, lastVoicing) => {
     if (!lastVoicing || !lastVoicing.length) {
       return voicings[0];
@@ -1569,7 +1569,7 @@
     topNoteDiff
   };
 
-  // node_modules/@tonaljs/voicing-dictionary/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/voicing-dictionary/dist/index.mjs
   var triads2 = {
     M: ["1P 3M 5P", "3M 5P 8P", "5P 8P 10M"],
     m: ["1P 3m 5P", "3m 5P 8P", "5P 8P 10m"],
@@ -1632,11 +1632,11 @@
     defaultDictionary
   };
 
-  // node_modules/@tonaljs/voicing/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/voicing/dist/index.mjs
   var defaultDictionary2 = index_default6.all;
   var defaultVoiceLeading = index_default5.topNoteDiff;
 
-  // node_modules/@tonaljs/core/dist/index.mjs
+  // ../../../../../native/engine-src/node_modules/@tonaljs/core/dist/index.mjs
   function deprecate(original, alternative, fn) {
     return function(...args) {
       console.warn(`${original} is deprecated. Use ${alternative}.`);
@@ -1798,14 +1798,97 @@
     for (let f = 0; f <= 12; f++) if ((open + f) % 12 === chroma3) return f;
     return 0;
   }
-  function tabVoicing(chordTones, opts = {}) {
-    var _a, _b, _c;
-    const open = (_a = opts.open) != null ? _a : STD_OPEN;
-    const chromas = new Set(chordTones.map((n) => dist_exports2.chroma(n)));
-    const rootChroma = (_b = dist_exports2.chroma(chordTones[0])) != null ? _b : 0;
+  var SHAPE_SPAN = 3;
+  var SHAPE_FINGERS = 4;
+  var OPEN_POSITION_LIMIT = 5;
+  var STRINGS_ABOVE_BASS = 3;
+  var COST = { position: 3, mutedBelow: 2, mutedAbove: 4, mutedInside: 8, finger: 1, omitted: 3, open: 1.5, reach: 3 };
+  var FIFTH = 7;
+  var NINTH = 2;
+  var ELEVENTH = 5;
+  function requiredChromas(chromas) {
+    const root = chromas[0];
+    const distinct = [...new Set(chromas)];
+    const droppable = /* @__PURE__ */ new Set();
+    if (distinct.length >= 4) droppable.add(FIFTH);
+    if (distinct.length >= 6) {
+      droppable.add(NINTH);
+      droppable.add(ELEVENTH);
+    }
+    return new Set(distinct.filter((c) => c === root || !droppable.has(((c - root) % 12 + 12) % 12)));
+  }
+  function fingersNeeded(frets) {
+    const fretted = frets.filter((f) => f != null && f > 0);
+    if (!fretted.length) return 0;
+    const low = Math.min(...fretted);
+    const first = frets.findIndex((f) => f === low);
+    const barre = fretted.filter((f) => f === low).length >= 2 && !frets.slice(first).some((f) => f === 0);
+    return barre ? 1 + fretted.filter((f) => f > low).length : fretted.length;
+  }
+  function shapeCost(frets, open, bassIdx, required, all4, mixOpens = false) {
+    var _a, _b;
+    const sounding = frets.map((f, i) => f == null ? null : open[i] + f);
+    const pitches = sounding.filter((m) => m != null);
+    const got = new Set(pitches.map((m) => m % 12));
+    for (const c of required) if (!got.has(c)) return null;
+    if (pitches.length < Math.min(3, all4.size)) return null;
+    const bass = open[bassIdx] + ((_a = frets[bassIdx]) != null ? _a : 0);
+    if (pitches.some((m) => m < bass)) return null;
+    const fretted = frets.filter((f) => f != null && f > 0);
+    const high = fretted.length ? Math.max(...fretted) : 0;
+    if (fretted.length && high - Math.min(...fretted) > SHAPE_SPAN) return null;
+    const opens = frets.filter((f, i) => f === 0 && i !== bassIdx).length;
+    if (opens > 0 && (high > OPEN_POSITION_LIMIT || !mixOpens && frets[bassIdx] !== 0)) return null;
+    const fingers = fingersNeeded(frets);
+    if (fingers > SHAPE_FINGERS) return null;
+    const top = frets.reduce((last, f, i) => f != null ? i : last, bassIdx);
+    const mutedAbove = frets.filter((f, i) => i > bassIdx && f == null).length;
+    const mutedInside = frets.filter((f, i) => i > bassIdx && i < top && f == null).length;
+    const omitted = [...all4].filter((c) => !got.has(c)).length;
+    return COST.position * high + COST.mutedBelow * bassIdx + COST.mutedAbove * mutedAbove + COST.mutedInside * mutedInside + COST.finger * fingers + COST.omitted * omitted + COST.open * opens + COST.reach * (fretted.length ? Math.max(0, ((_b = frets[bassIdx]) != null ? _b : 0) - Math.min(...fretted)) : 0);
+  }
+  function stringChoices(openMidi, lo, all4) {
+    const choices = [];
+    if (all4.has(openMidi % 12)) choices.push(0);
+    for (let f = lo; f <= lo + SHAPE_SPAN; f++) if (all4.has((openMidi + f) % 12)) choices.push(f);
+    choices.push(null);
+    return choices;
+  }
+  function searchShape(chromas, open, bassChroma = chromas[0], relax = {}) {
+    const all4 = /* @__PURE__ */ new Set([...chromas, bassChroma]);
+    const required = /* @__PURE__ */ new Set([...requiredChromas(chromas), bassChroma]);
+    if (relax.rootless && bassChroma !== chromas[0]) required.delete(chromas[0]);
+    let best = null;
+    for (let bassIdx = 0; bassIdx < open.length - STRINGS_ABOVE_BASS; bassIdx++) {
+      const bassFret = lowestFret(open[bassIdx], bassChroma);
+      const windows = bassFret === 0 ? Array.from({ length: OPEN_POSITION_LIMIT - SHAPE_SPAN }, (_, i) => i + 1) : Array.from({ length: SHAPE_SPAN + 1 }, (_, i) => bassFret - i).filter((lo) => lo >= 1);
+      for (const lo of windows) {
+        const frets = open.map(() => null);
+        frets[bassIdx] = bassFret;
+        const walk = (i) => {
+          if (i === open.length) {
+            const cost = shapeCost(frets, open, bassIdx, required, all4, relax.mixOpens);
+            if (cost != null && (best == null || cost < best.cost)) best = { frets: [...frets], cost };
+            return;
+          }
+          for (const choice of stringChoices(open[i], lo, all4)) {
+            frets[i] = choice;
+            walk(i + 1);
+          }
+          frets[i] = null;
+        };
+        walk(bassIdx + 1);
+      }
+    }
+    return best == null ? null : best.frets;
+  }
+  function stackedShape(chromaList, open) {
+    var _a, _b;
+    const chromas = new Set(chromaList);
+    const rootChroma = (_a = chromaList[0]) != null ? _a : 0;
     const frets = open.map(() => null);
     const f0 = lowestFret(open[0], rootChroma);
-    const f1 = lowestFret((_c = open[1]) != null ? _c : open[0], rootChroma);
+    const f1 = lowestFret((_b = open[1]) != null ? _b : open[0], rootChroma);
     const bassIdx = f0 <= f1 ? 0 : 1;
     frets[bassIdx] = bassIdx === 0 ? f0 : f1;
     let prev = open[bassIdx] + frets[bassIdx];
@@ -1831,7 +1914,75 @@
       }
       frets[i] = chosen;
     }
+    return frets;
+  }
+  var OPEN_SHAPES = [
+    { root: 0, tones: [0, 4, 7], frets: [null, 3, 2, 0, 1, 0] },
+    // C
+    { root: 0, tones: [0, 4, 7, 10], frets: [null, 3, 2, 3, 1, 0] },
+    // C7
+    { root: 0, tones: [0, 4, 7, 11], frets: [null, 3, 2, 0, 0, 0] },
+    // Cmaj7
+    { root: 0, tones: [0, 4, 7, 9], frets: [null, 3, 2, 2, 1, 0] },
+    // C6
+    { root: 0, tones: [0, 2, 4, 7], frets: [null, 3, 2, 0, 3, 0] },
+    // Cadd9
+    { root: 0, tones: [0, 2, 4, 7, 10], frets: [null, 3, 2, 3, 3, 0] },
+    // C9
+    { root: 0, tones: [0, 2, 4, 7, 11], frets: [null, 3, 2, 4, 3, 0] },
+    // Cmaj9
+    { root: 0, tones: [0, 2, 7], frets: [null, 3, 0, 0, 1, null] },
+    // Csus2
+    { root: 0, tones: [0, 5, 7], frets: [null, 3, 3, 0, 1, 1] },
+    // Csus4
+    { root: 7, tones: [0, 4, 7], frets: [3, 2, 0, 0, 0, 3] },
+    // G
+    { root: 7, tones: [0, 4, 7, 10], frets: [3, 2, 0, 0, 0, 1] },
+    // G7
+    { root: 7, tones: [0, 4, 7, 11], frets: [3, 2, 0, 0, 0, 2] },
+    // Gmaj7
+    { root: 7, tones: [0, 4, 7, 9], frets: [3, 2, 0, 0, 0, 0] },
+    // G6
+    { root: 7, tones: [0, 2, 4, 7], frets: [3, 2, 0, 2, 0, 3] },
+    // Gadd9
+    { root: 7, tones: [0, 5, 7], frets: [3, 3, 0, 0, 1, 3] },
+    // Gsus4
+    { root: 7, tones: [0, 2, 7], frets: [3, 0, 0, 0, 3, 3] },
+    // Gsus2
+    { root: 7, tones: [0, 5, 7, 10], frets: [3, 3, 0, 0, 1, 1] },
+    // G7sus4
+    { root: 11, tones: [0, 4, 7, 10], frets: [null, 2, 1, 2, 0, 2] },
+    // B7
+    { root: 5, tones: [0, 4, 7, 11], frets: [null, null, 3, 2, 1, 0] }
+    // Fmaj7
+  ];
+  function openShape(chromas, open) {
+    var _a, _b;
+    if (open.length !== STD_OPEN.length || open.some((m, i) => m !== STD_OPEN[i])) return null;
+    const root = chromas[0];
+    const tones = [...new Set(chromas.map((c) => ((c - root) % 12 + 12) % 12))].sort((a, b) => a - b).join(",");
+    return (_b = (_a = OPEN_SHAPES.find((s) => s.root === root && s.tones.join(",") === tones)) == null ? void 0 : _a.frets) != null ? _b : null;
+  }
+  var shapeCache = /* @__PURE__ */ new Map();
+  function tabVoicing(chordTones, opts = {}) {
+    var _a, _b, _c, _d;
+    const open = (_a = opts.open) != null ? _a : STD_OPEN;
+    const chromas = chordTones.map((n) => dist_exports2.chroma(n)).filter((c) => c != null);
+    const key = `${chromas.join(",")}|${open.join(",")}`;
+    const frets = (_d = shapeCache.get(key)) != null ? _d : chromas.length ? (_c = (_b = openShape(chromas, open)) != null ? _b : searchShape(chromas, open)) != null ? _c : stackedShape(chromas, open) : open.map(() => null);
+    shapeCache.set(key, frets);
     return open.map((m, i) => ({ name: dist_exports2.pitchClass(dist_exports2.fromMidi(m)), fret: frets[i], openMidi: m }));
+  }
+  function isPlayableShape(frets) {
+    const fretted = frets.filter((f) => f != null && f > 0);
+    const spanOk = !fretted.length || Math.max(...fretted) - Math.min(...fretted) <= SHAPE_SPAN;
+    return spanOk && fingersNeeded(frets) <= SHAPE_FINGERS;
+  }
+  function slashVoicing(chordTones, bassChroma, open = STD_OPEN) {
+    var _a, _b;
+    const chromas = chordTones.map((n) => dist_exports2.chroma(n)).filter((c) => c != null);
+    if (!chromas.length) return null;
+    return (_b = (_a = searchShape(chromas, open, bassChroma)) != null ? _a : searchShape(chromas, open, bassChroma, { mixOpens: true })) != null ? _b : searchShape(chromas, open, bassChroma, { mixOpens: true, rootless: true });
   }
 
   // src/engine/tuning.ts
@@ -1947,6 +2098,38 @@
     const notes2 = dist_exports.get(symbol.trim()).notes;
     if (!notes2.length) return [];
     return voiceChord(notes2, octave2).map((n) => dist_exports2.midi(n)).filter((m) => m != null);
+  }
+  var MIN_STRINGS = 3;
+  var BASS_STRINGS = 3;
+  var BASS_REACH = 3;
+  var BASS_OPEN_LIMIT = 4;
+  function withBass(shape, open, bassChroma) {
+    for (let i = 0; i < Math.min(BASS_STRINGS, open.length); i++) {
+      const fret = ((bassChroma - open[i]) % 12 + 12) % 12;
+      const fretted = shape.slice(i + 1).filter((f) => f != null && f > 0);
+      const reachable = fretted.length ? Math.abs(fret - Math.min(...fretted)) <= BASS_REACH : fret <= BASS_OPEN_LIMIT;
+      if (fret === 0 || reachable) return shape.map((f, j) => j < i ? null : j === i ? fret : f);
+    }
+    return shape;
+  }
+  function bassIsLowest(shape, open, bassChroma) {
+    const pitches = shape.map((f, i) => f == null ? null : open[i] + f).filter((m) => m != null);
+    return pitches.length > 0 && Math.min(...pitches) % 12 === bassChroma;
+  }
+  function fretsFromSymbol(symbol) {
+    var _a;
+    const clean = symbol.trim();
+    const slash = clean.lastIndexOf("/");
+    const bassChroma = slash > 0 ? dist_exports2.chroma(clean.slice(slash + 1)) : void 0;
+    const hasBass = typeof bassChroma === "number" && !Number.isNaN(bassChroma);
+    const notes2 = dist_exports.get(hasBass ? clean.slice(0, slash) : clean).notes;
+    if (!notes2.length) return [];
+    const tuning = tuningOf("standard");
+    const shape = guitarShape(notes2, tuning, 0).map((s) => s.fret);
+    if (!hasBass) return shape;
+    const swapped = withBass(shape, tuning.open, bassChroma);
+    const sounding = swapped.filter((f) => f != null).length;
+    return bassIsLowest(swapped, tuning.open, bassChroma) && isPlayableShape(swapped) && sounding >= MIN_STRINGS ? swapped : (_a = slashVoicing(notes2, bassChroma, tuning.open)) != null ? _a : swapped;
   }
 
   // data/transitions.json
@@ -6396,140 +6579,7 @@
     }
   };
 
-  // data/voicing-ideas.json
-  var voicing_ideas_default = {
-    schemaVersion: 1,
-    description: "\u5409\u4ED6\u5F48\u6CD5\uFF0F\u97F3\u8272\u9EDE\u5B50\u5361\u3002\u5BEB\u6B4C\u8005\u9304\u5B8C demo\u3001\u8A18\u548C\u5F26\u6642\u5361\u4F4F\u6216\u60F3\u627E\u7368\u7279\u8072\u97FF\u6642\u7FFB\u7684\u62C9\u5F0F\u53C3\u8003\u2014\u2014\u662F\u5FC3\u6CD5\u4E0D\u662F\u7DE8\u66F2\u3002demoFrets=\u516D\u5F26\u793A\u610F\u6309\u6CD5(\u4F4E\u2192\u9AD8\uFF0C-1 \u60B6\u5F26\uFF0F0 \u7A7A\u5F26\uFF0Fn \u54C1)\uFF0C\u6A19\u6E96\u8ABF\u5F26\u53EF\u6309\u3001FretAudio \u80FD\u767C\u8072\uFF1BbeforeFrets=\u524D\u5F8C\u5C0D\u7167\u7528\u7684\u300C\u6539\u4E4B\u524D\u300D\u6309\u6CD5(docs/31 J6)\uFF0C\u898F\u5247\u540C demoFrets\uFF0C\u9078\u586B\u3001\u53EA\u6709\u9700\u8981\u5C0D\u7167\u6559\u5B78\u7684\u5361\u624D\u6709\u503C\uFF1Btuning \u975E standard \u8005\u70BA\u9700\u8ABF\u5F26\u7684\u6587\u5B57\u5361\uFF0CdemoFrets \u8A2D null\u3002\u4E0D\u81EA\u52D5\u6539\u4EFB\u4F55\u6771\u897F\u3002id=kebab\u3002",
-    voicingIdeas: {
-      "open-drone": {
-        name: "\u7A7A\u5F26 Drone",
-        idea: "\u8B93\u6700\u9AD8\u7684\u4E00\u5169\u6839\u7A7A\u5F26\u4E00\u76F4\u97FF\uFF0C\u548C\u8072\u5728\u4E0B\u9762\u63DB\uFF0C\u97F3\u7246\u5C31\u6709\u4E86\u5EF6\u97F3\u7684\u7A7A\u9748\u3002",
-        how: "\u5F48 A\uFF0FD \u5BB6\u65CF\u6642\uFF0CB \u5F26\u8207\u9AD8\u97F3 E \u5F26\u4FDD\u6301\u7A7A\u5F26\u4E0D\u6309\uFF0C\u53EA\u5728\u4F4E\u628A\u4F4D\u63DB\u4F4E\u97F3\u8207\u5167\u8072\u90E8\uFF08\u793A\u610F\u9019\u5F35\u662F Asus2\uFF1AA \u5F26 0\u3001D\uFF0FG \u5F26 2\u3001B\uFF0F\u9AD8\u97F3 e \u7A7A\u5F26\uFF09\u3002\u6574\u7D44\u5F80\u4E0A\u5E73\u79FB\u6642\u7A7A\u5F26\u4E0D\u52D5\uFF0C\u5C31\u5192\u51FA sus\uFF0Fadd \u7684\u8272\u5F69\u3002",
-        demoFrets: [-1, 0, 2, 2, 0, 0],
-        beforeFrets: [0, 2, 2, 0, 0, 0],
-        context: "\u60F3\u8981\u300C\u4E00\u76F4\u5728\u97FF\u3001\u6368\u4E0D\u5F97\u505C\u300D\u7684\u92EA\u5E95\u6642\uFF1Bindie\uFF0F\u5F8C\u6416\u5206\u89E3\u6700\u611B\u3002",
-        tuning: "standard"
-      },
-      "open-shape-shift": {
-        name: "\u958B\u653E\u6307\u578B\u5E73\u79FB",
-        idea: "\u628A\u4E00\u500B\u5E36\u7A7A\u5F26\u7684\u548C\u5F26\u6307\u578B\u6574\u7D44\u5F80\u9AD8\u628A\u4F4D\u6ED1\uFF0C\u7559\u5728\u539F\u5730\u7684\u7A7A\u5F26\u5C31\u8B8A\u6210\u65B0\u7684\u8272\u5F69\u97F3\u3002",
-        how: "\u9019\u500B\u6309\u6CD5\uFF08A \u5F26 5\u3001D \u5F26 4\u3001B \u5F26 3\u3001G\uFF0F\u9AD8\u97F3 e \u5F26\u7A7A\uFF09detectChordFromFrets \u53CD\u67E5\u51FA\u4F86\u662F\u300CEm9/D\u300D\u2014\u2014\u552F\u4E00\u5019\u9078\uFF0C\u8B80\u4F5C Em9 \u639B\u7559\u5728 D \u97F3\u4E0A\u7684\u659C\u7DDA\u548C\u5F26\u3002\u5169\u6839\u6C92\u88AB\u79FB\u52D5\u7684\u7A7A\u5F26\uFF08G\u3001\u9AD8\u97F3 e\uFF09\u8DDF\u79FB\u4E0A\u53BB\u7684\u97F3\u4E92\u76F8\u78B0\u649E\uFF0C\u624D\u5192\u51FA\u9019\u7A2E\u8AAA\u4E0D\u51FA\u540D\u5B57\u3001\u807D\u611F\u7368\u7279\u7684\u5EF6\u4F38\u548C\u5F26\u3002\u6307\u6CD5\u5176\u5BE6\u662F\u53D6\u81EA\u958B\u653E C \u6307\u578B\uFF08X-3-2-0-1-0\uFF09\uFF1A\u6309\u8457\u7684\u4E09\u6307\uFF08A\uFF0FD\uFF0FB \u5F26\uFF09\u6574\u7D44\u5F80\u4E0A\u79FB\u5169\u683C\uFF08\u4E00\u500B\u5168\u97F3\uFF09\uFF0C\u7A7A\u5F26\u539F\u5730\u4E0D\u52D5\uFF0C\u65B0\u6309\u6CD5\u5C31\u81EA\u7136\u5192\u51FA\u4F86\u4E86\u3002",
-        demoFrets: [-1, 5, 4, 0, 3, 0],
-        beforeFrets: [-1, 3, 2, 0, 1, 0],
-        context: "\u526F\u6B4C\u60F3\u63DB\u500B\u6C92\u807D\u904E\u7684\u548C\u5F26\u8272\u3001\u53C8\u4E0D\u60F3\u5B78\u65B0\u6307\u578B\u6642\u3002",
-        tuning: "standard"
-      },
-      "sus4-hold": {
-        name: "sus4 \u639B\u7559",
-        idea: "\u628A\u4E09\u5EA6\u63DB\u6210\u56DB\u5EA6\uFF0C\u8072\u97F3\u61F8\u5728\u534A\u7A7A\u3001\u6E34\u671B\u89E3\u6C7A\u56DE\u539F\u548C\u5F26\u3002",
-        how: "D \u548C\u5F26\u628A\u9AD8\u97F3 e \u5F26\u591A\u6309\u4E00\u6307\u5230 3 \u683C\uFF08\u2192 Dsus4\uFF09\uFF0C\u5237\u4E00\u4E0B\u518D\u653E\u56DE D\uFF0C\u5C31\u662F\u7D93\u5178\u7684 sus4\u2192\u5927\u4E09\u548C\u5F26\u300C\u5606\u606F\u300D\u3002\u4EFB\u4F55\u548C\u5F26\u90FD\u80FD\u8A66\uFF1A\u627E\u5230\u4E09\u5EA6\u3001\u5F80\u4E0A\u79FB\u4E00\u683C\u8B8A\u56DB\u5EA6\u3002",
-        demoFrets: [-1, -1, 0, 2, 3, 3],
-        beforeFrets: [-1, -1, 0, 2, 3, 2],
-        context: "\u548C\u5F26\u505C\u7559\u5169\u62CD\u4EE5\u4E0A\u6642\uFF0C\u52A0\u4E00\u4E0B sus4 \u518D\u89E3\u6C7A\u5F88\u6293\u8033\u3002",
-        tuning: "standard"
-      },
-      "sus2-open": {
-        name: "sus2 \u639B\u7559",
-        idea: "\u628A\u4E09\u5EA6\u63DB\u6210\u4E8C\u5EA6\uFF0C\u4E2D\u6027\u3001\u958B\u95CA\uFF0C\u4E0D\u5206\u5927\u5C0F\u8ABF\u7684\u900F\u660E\u611F\u3002",
-        how: "D \u548C\u5F26\u628A\u9AD8\u97F3 e \u5F26\u653E\u6210\u7A7A\u5F26\uFF08\u2192 Dsus2\uFF09\u3002sus2 = \u628A\u4E09\u5EA6\u5F80\u4E0B\u79FB\u5169\u683C\u8B8A\u4E8C\u5EA6\u3002\u6728\u5409\u4ED6\u5206\u89E3\u6642\u7279\u5225\u4EAE\u3001\u7279\u5225\u7A7A\u3002",
-        demoFrets: [-1, -1, 0, 2, 3, 0],
-        beforeFrets: [-1, -1, 0, 2, 3, 2],
-        context: "\u60F3\u8981\u7A7A\u6C23\u611F\u3001\u53C8\u4E0D\u60F3\u6C7A\u5B9A\u300C\u958B\u5FC3\u9084\u662F\u96E3\u904E\u300D\u6642\u3002",
-        tuning: "standard"
-      },
-      "add9-color": {
-        name: "add9 \u52A0\u4E5D",
-        idea: "\u5728\u4E09\u548C\u5F26\u4E0A\u758A\u4E00\u500B\u4E5D\u5EA6\uFF0C\u751C\u3001\u4EAE\u3001\u73FE\u4EE3\u6D41\u884C\u5473\u3002",
-        how: "C \u548C\u5F26\u628A B \u5F26\u5F9E\u6309 1 \u683C\u6539\u6309 3 \u683C \u2192 Cadd9\uFF08\u793A\u610F\uFF1B\u9AD8\u97F3 e \u5F26\u672C\u4F86\u5C31\u662F\u7A7A\u5F26\uFF0C\u4E0D\u7528\u52D5\uFF09\u3002\u4E5D\u5EA6\u97F3 = \u6839\u97F3\u4E0A\u65B9\u5169\u683C\u7684\u90A3\u500B\u97F3\uFF0C\u627E\u4E00\u6839\u7A7A\u8457\u7684\u9AD8\u97F3\u5F26\u52A0\u9032\u53BB\u3002",
-        demoFrets: [-1, 3, 2, 0, 3, 0],
-        beforeFrets: [-1, 3, 2, 0, 1, 0],
-        context: "\u5927\u4E09\u548C\u5F26\u807D\u81A9\u4E86\u3001\u60F3\u8981 city pop\uFF0F\u6D41\u884C\u7684\u5149\u6FA4\u6642\u3002",
-        tuning: "standard"
-      },
-      "power-fifth": {
-        name: "\u7701\u4E09\u97F3 \xB7 \u958B\u653E\u4E94\u5EA6",
-        idea: "\u53EA\u7559\u6839\u97F3\uFF0B\u4E94\u5EA6\u3001\u62FF\u6389\u4E09\u5EA6\uFF0C\u548C\u5F26\u8B8A\u5F97\u4E2D\u7A7A\u3001\u6709\u529B\u3001\u4E0D\u5206\u5927\u5C0F\u8ABF\u3002",
-        how: "\u53EA\u6309\u6700\u4F4E\u5169\u4E09\u5F26\u7684\u6839\u97F3\u8207\u4E94\u5EA6\uFF08\u793A\u610F E5\uFF1A\u4F4E E \u7A7A\u5F26\u3001A\uFF0FD \u5F26 2 \u683C\uFF09\uFF0C\u9AD8\u97F3\u5F26\u4E0D\u5F48\u6216\u60B6\u6389\u3002\u7834\u97F3\u4E0B\u6700\u4E7E\u6DE8\uFF1B\u6728\u5409\u4ED6\u4E0A\u5247\u6709\u7A7A\u5FC3\u7684\u6C11\u8B20\u611F\u3002",
-        demoFrets: [0, 2, 2, -1, -1, -1],
-        beforeFrets: [0, 2, 2, 1, 0, 0],
-        context: "\u60F3\u8981\u529B\u91CF\u6216\u7559\u767D\u3001\u6216\u65CB\u5F8B\u8981\u5728\u4E0A\u9762\u81EA\u7531\u8D70\u4E0D\u60F3\u88AB\u4E09\u5EA6\u7D81\u4F4F\u6642\u3002",
-        tuning: "standard"
-      },
-      "partial-top3": {
-        name: "\u90E8\u5206\u548C\u5F26 \xB7 \u53EA\u5F48\u4E0A\u4E09\u5F26",
-        idea: "\u6574\u7D44\u548C\u5F26\u53EA\u7559\u6700\u9AD8\u4E09\u5F26\uFF0C\u8072\u97F3\u8B8A\u8F15\u3001\u8B8A\u9AD8\u3001\u4E0D\u6436\u4E3B\u5531\u3002",
-        how: "\u53EA\u5F48 G\u3001B\u3001\u9AD8\u97F3 E \u4E09\u5F26\uFF08\u793A\u610F 2-3-2 \u2192 \u9AD8\u628A\u4F4D\u7684 D \u4E09\u548C\u5F26\uFF09\u3002\u5DE6\u624B\u5176\u5BE6\u58D3\u8457\u6574\u500B\u548C\u5F26\uFF0C\u53F3\u624B\u53EA\u6383\u4E0A\u534A\uFF1B\u6216\u4E7E\u8106\u53EA\u6309\u4E0A\u4E09\u5F26\u3002",
-        demoFrets: [-1, -1, -1, 2, 3, 2],
-        beforeFrets: [-1, -1, 0, 2, 3, 2],
-        context: "\u4E3B\u6B4C\u60F3\u8B93\u4F34\u594F\u9000\u5230\u5F8C\u9762\u3001\u6216\u96D9\u5409\u4ED6\u5176\u4E2D\u4E00\u628A\u5F48\u9AD8\u97F3\u5C64\u6642\u3002",
-        tuning: "standard"
-      },
-      "capo-color": {
-        name: "Capo \u63DB\u8272",
-        idea: "\u593E capo\uFF0C\u624B\u9084\u662F\u5F48\u719F\u6089\u7684\u958B\u653E\u6307\u578B\uFF0C\u4F46\u97F3\u9AD8\u8207\u7A7A\u5F26\u7684\u4EAE\u5EA6\u6574\u500B\u63DB\u4E86\u4E00\u500B\u4E16\u754C\u3002",
-        how: "\u593E 3 \u683C\u3001\u7167\u6A23\u5F48 G \u6307\u578B\uFF08\u793A\u610F open G\uFF09\uFF0C\u5BE6\u969B\u767C\u8072\u8B8A\u6210 B\u266D\uFF0C\u4F46\u7A7A\u5F26\u7684\u97FF\u5EA6\u8207\u660E\u4EAE\u611F\u662F\u539F\u8ABF\u6309\u4E0D\u51FA\u4F86\u7684\u3002\u4E5F\u53EF\u5169\u628A\u5409\u4ED6\u593E\u4E0D\u540C\u683C\u758A\u8272\u3002",
-        demoFrets: [3, 2, 0, 0, 0, 3],
-        beforeFrets: [3, 2, 0, 0, 0, 3],
-        context: "\u4E3B\u5531\u97F3\u57DF\u4E0D\u5408\u3001\u6216\u60F3\u8981\u66F4\u4EAE\u66F4\u5C0F\u5DE7\u7684\u6728\u5409\u4ED6\u97F3\u8272\u6642\u3002",
-        tuning: "standard",
-        previewCapo: 3
-      },
-      "slash-bass": {
-        name: "Slash\uFF0F\u4F4E\u97F3\u884C\u9032",
-        idea: "\u5728\u5169\u500B\u548C\u5F26\u4E4B\u9593\u63D2\u4E00\u500B\u548C\u5F26\u3001\u501F\u5B83\u7684\u4F4E\u97F3\u7576\u904E\u6E21\uFF0C\u4F4E\u97F3\u7DDA\u5C31\u50CF\u6703\u5531\u6B4C\u4E00\u6A23\u6ED1\u4E0B\u53BB\u3002",
-        how: "C \u8207 G \u4E4B\u9593\u63D2\u5165 D\uFF0FF#\uFF08\u793A\u610F\uFF1A\u4F4E E \u5F26 2 \u683C\uFF1DF#\uFF0C\u5176\u9918\u540C D \u6307\u578B\uFF09\uFF0C\u4F4E\u97F3\u7DDA\u8B8A\u6210 C\u2192F#\u2192G\uFF0CF# \u5230 G \u53EA\u5DEE\u534A\u97F3\uFF0C\u6BD4\u76F4\u63A5\u8DF3 C\u2192G \u66F4\u6ED1\u9806\u3002\u5F15\u64CE\u53CD\u67E5\u6703\u5148\u5217\u51FA\u300CGbm#5\u300D\u2014\u2014\u90A3\u662F\u628A F# \u7576\u6839\u97F3\u7B97\u51FA\u7684\u7406\u8AD6\u7570\u540D\uFF0C\u771F\u6B63\u91CD\u9EDE\u662F\u6392\u7B2C\u4E8C\u7684\u300CD/F#\u300D\uFF08DM/Gb\uFF09\uFF1A\u5F48\u8D77\u4F86\u3001\u807D\u8D77\u4F86\u5C31\u662F D \u639B\u7559\u5728 F# \u4F4E\u97F3\u4E0A\uFF0C\u4E0D\u662F\u8B8A\u6210\u5225\u7684\u548C\u5F26\u3002\u9019\u8DDF\u300C\u8F49\u4F4D\u30FB\u540C\u548C\u5F26\u63DB\u4F4E\u97F3\u300D\u4E0D\u540C\uFF1A\u8F49\u4F4D\u662F\u540C\u4E00\u500B\u548C\u5F26\u63DB\u588A\u5E95\u97F3\uFF0C\u9019\u5F35\u662F\u4E0D\u540C\u548C\u5F26\uFF08C\u3001D/F#\u3001G\uFF09\u4E4B\u9593\u7528\u4F4E\u97F3\u7DDA\u4E32\u8D77\u4F86\u3002\u53CD\u904E\u4F86\u300C\u6301\u7E8C\u4F4E\u97F3\uFF08pedal\uFF09\u300D\uFF1A\u4F4E\u97F3\u4E0D\u52D5\u3001\u4E0A\u9762\u548C\u5F26\u4E00\u76F4\u63DB\uFF0C\u4E5F\u5F88\u50AC\u7720\u3002",
-        demoFrets: [2, -1, 0, 2, 3, 2],
-        beforeFrets: [-1, 3, 2, 0, 1, 0],
-        context: "\u5169\u500B\u548C\u5F26\u4E4B\u9593\u89BA\u5F97\u4F4E\u97F3\u8DF3\u592A\u9060\u3001\u60F3\u8981\u5E73\u9806\u4E0B\u884C\u6216\u4E0A\u884C\u6642\u3002",
-        tuning: "standard"
-      },
-      "double-stops": {
-        name: "\u96D9\u97F3 3rd\uFF0F6th \u884C\u9032",
-        idea: "\u53EA\u7528\u5169\u6839\u5F26\u7684\u97F3\u7A0B\u5E73\u884C\u79FB\u52D5\uFF0C\u6BD4\u55AE\u97F3\u539A\u3001\u6BD4\u548C\u5F26\u8F15\uFF0Csoul\uFF0F\u9109\u6751\u6700\u611B\u3002",
-        how: "\u6311\u5169\u97F3\u4E00\u8D77\u79FB\u52D5\u2014\u2014\u4E09\u5EA6\uFF08\u76F8\u9130\u5F26\uFF09\u6216\u516D\u5EA6\uFF08\u9694\u4E00\u5F26\uFF0C\u793A\u610F D \u5F26\u7A7A\uFF0BB \u5F26\u7A7A\uFF1D\u4E00\u500B\u516D\u5EA6\uFF09\u3002\u9806\u8457\u8ABF\u5167\u97F3\u5E73\u884C\u6ED1\uFF0C\u5C31\u662F\u4E00\u689D\u6703\u52D5\u7684\u5167\u8072\u90E8\u3002",
-        demoFrets: [-1, -1, 0, -1, 0, -1],
-        beforeFrets: [-1, -1, 2, -1, 2, -1],
-        context: "\u904E\u9580\u3001\u9593\u594F\u3001\u6216\u60F3\u5728\u4E3B\u5531\u7A7A\u62CD\u585E\u4E00\u53E5\u5C0F\u6A02\u53E5\u6642\u3002",
-        tuning: "standard"
-      },
-      "muted-groove": {
-        name: "\u60B6\u97F3\u6253\u677F",
-        idea: "\u5DE6\u624B\u8F15\u642D\u3001\u53F3\u624B\u60B6\u8457\u5237\uFF0C\u97F3\u9AD8\u9000\u4F4D\u3001\u7BC0\u594F\u7AD9\u51FA\u4F86\uFF0C\u548C\u5F26\u8B8A\u6210\u6253\u64CA\u6A02\u3002",
-        how: "\u6309\u4F4F\u4EFB\u4E00\u548C\u5F26\uFF08\u793A\u610F Em\uFF09\uFF0C\u53F3\u624B\u638C\u5074\u8F15\u9760\u7434\u6A4B\u60B6\u97F3\u5237\uFF08palm mute\uFF09\uFF0C\u6216\u5DE6\u624B\u9B06\u4E00\u9EDE\u53EA\u51FA\u300C\u560E\u560E\u300D\u7684\u60B6\u97F3\uFF0B\u5076\u723E\u653E\u958B\u9732\u51FA\u771F\u548C\u5F26\u3002funk\uFF0F\u6D41\u884C\u526F\u6B4C\u524D\u7684\u92EA\u9673\u3002",
-        demoFrets: [0, 2, 2, 0, 0, 0],
-        beforeFrets: [0, 2, 2, 0, 0, 0],
-        context: "\u7DE8\u66F2\u592A\u6EFF\u60F3\u7559\u7BC0\u594F\u9AA8\u67B6\u3001\u6216\u60F3\u8981\u4E00\u6BB5\u300C\u53EA\u6709\u5F8B\u52D5\u6C92\u6709\u548C\u8072\u300D\u7684\u63A8\u9032\u6642\u3002",
-        tuning: "standard"
-      },
-      harmonics: {
-        name: "\u6CDB\u97F3\u9EDE\u7DB4",
-        idea: "\u5728\u7B2C 12\uFF08\u6216 7\u30015\uFF09\u683C\u8F15\u89F8\u4E0D\u6309\u4E0B\uFF0C\u9418\u4E00\u822C\u7684\u6CDB\u97F3\uFF0C\u50CF\u6492\u5728\u548C\u5F26\u4E0A\u7684\u5149\u9EDE\u3002",
-        how: "\u5DE6\u624B\u6307\u8179\u8F15\u8CBC\u5F26\u6B63\u4E0A\u65B9\u7B2C 12 \u683C\uFF08\u793A\u610F\u4F4E\u4E09\u5F26\uFF09\uFF0C\u64A5\u5B8C\u7ACB\u523B\u96E2\u958B\uFF0C\u6703\u97FF\u51FA\u6BD4\u7A7A\u5F26\u9AD8\u516B\u5EA6\u7684\u6E05\u4EAE\u6CDB\u97F3\u3002\u7528\u5728\u53E5\u5C3E\u6216\u7A7A\u62CD\u7576\u88DD\u98FE\uFF0C\u4E0D\u662F\u4E3B\u5E79\u3002",
-        demoFrets: [12, 12, 12, -1, -1, -1],
-        context: "\u524D\u594F\u958B\u5834\u3001\u6216\u4E00\u6BB5\u5B89\u975C\u6BB5\u843D\u60F3\u653E\u4E00\u9846\u300C\u53EE\u300D\u7684\u4EAE\u9EDE\u6642\u3002",
-        tuning: "standard"
-      },
-      "dadgad-open": {
-        name: "DADGAD \u958B\u653E\u8ABF\u5F26",
-        idea: "\u628A\u516D\u5F26\u8ABF\u6210 D-A-D-G-A-D\uFF0C\u7A7A\u5237\u5C31\u662F\u4E00\u7247 Dsus4 \u7684\u8FF7\u9727\uFF0C\u51F1\u723E\u7279\uFF0F\u96FB\u5F71\u611F\u3002",
-        how: "\u9700\u8ABF\u5F26\uFF1A\u7B2C 6\uFF0F2\uFF0F1 \u5F26\u5404\u964D\u5168\u97F3\u5230 D\uFF0FA\uFF0FD\u3002\u8ABF\u597D\u5F8C\u516D\u5F26\u5168\u653E\u7A7A\uFF1DDsus4 \u55E1\u9CF4\uFF1B\u98DF\u6307\u6A6B\u58D3\u4E0D\u540C\u628A\u4F4D\u5C31\u6ED1\u51FA\u4E00\u6574\u6392\u5E36\u7A7A\u5F26\u7684\u639B\u7559\u548C\u5F26\u3002\u6B64\u5361\u70BA\u6587\u5B57\u793A\u610F\uFF0C\u6A19\u6E96\u8ABF\u5F26\u6309\u4E0D\u51FA\u9019\u500B\u8072\u97FF\u3002",
-        demoFrets: null,
-        context: "\u60F3\u8981\u4E00\u6574\u9996\u90FD\u5728\u300C\u9727\u88E1\u300D\u7684\u92EA\u5E95\u3001\u6216\u5BEB\u51F1\u723E\u7279\uFF0F\u53F2\u8A69\u611F\u6642\u3002",
-        tuning: "dadgad"
-      },
-      "inversion-bass": {
-        name: "\u8F49\u4F4D\u30FB\u540C\u548C\u5F26\u63DB\u4F4E\u97F3",
-        idea: "\u540C\u4E00\u500B\u548C\u5F26\u53EA\u63DB\u6700\u4F4E\u97F3\uFF0C\u7D44\u6210\u97F3\u5B8C\u5168\u4E0D\u8B8A\uFF0C\u807D\u8D77\u4F86\u537B\u50CF\u63DB\u4E86\u500B\u7AD9\u59FF\u3002",
-        how: "\u5148\u5F48\u958B\u653E C\uFF08X-3-2-0-1-0\uFF09\uFF0C\u6839\u97F3 C \u5728\u6700\u4F4E\u97F3\uFF0C\u5F88\u7A69\u3001\u5F88\u300C\u5230\u5E95\u300D\u3002\u9019\u500B\u6309\u6CD5\uFF083-X-2-0-1-0\uFF1A\u4F4E\u97F3 E \u5F26 3\u3001A \u5F26\u60B6\u3001D \u5F26 2\u3001G \u5F26\u7A7A\u3001B \u5F26 1\u3001\u9AD8\u97F3 e \u7A7A\uFF09\u7D44\u6210\u97F3\u8DDF\u958B\u653E C \u4E00\u6A21\u4E00\u6A23\uFF0C\u4E00\u6A23\u662F C\u3001E\u3001G \u4E09\u500B\u97F3\u3002detectChordFromFrets \u53CD\u67E5\u6B63\u662F\u300CC/G\u300D\u2014\u2014\u53EA\u662F\u6700\u4F4E\u97F3\u5F9E\u6839\u97F3 C \u63DB\u6210\u4E86\u4E94\u5EA6\u97F3 G\u3002\u9019\u5C31\u662F\u300C\u8F49\u4F4D\u300D\uFF1A\u548C\u5F26\u6C92\u63DB\uFF0C\u53EA\u662F\u63DB\u4E86\u9846\u97F3\u588A\u5E95\uFF0C\u807D\u611F\u5F9E\u300C\u7A69\u7A69\u843D\u5730\u300D\u8B8A\u6210\u300C\u9084\u61F8\u5728\u534A\u7A7A\u300D\u3002\u8DDF\u300CSlash\uFF0F\u4F4E\u97F3\u884C\u9032\u300D\u4E0D\u540C\uFF1A\u90A3\u5F35\u662F\u4E0D\u540C\u548C\u5F26\u4E4B\u9593\u8D70\u4E00\u689D\u4F4E\u97F3\u7DDA\uFF0C\u9019\u5F35\u662F\u540C\u4E00\u500B\u548C\u5F26\u3001\u63DB\u4E0D\u540C\u7684\u97F3\u588A\u5E95\u3002",
-        demoFrets: [3, -1, 2, 0, 1, 0],
-        beforeFrets: [-1, 3, 2, 0, 1, 0],
-        context: "\u548C\u5F26\u8981\u63A5\u4E0B\u4E00\u500B\u548C\u5F26\u3001\u60F3\u8B93\u4F4E\u97F3\u7DDA\u6ED1\u9806\u3001\u6216\u4E0D\u60F3\u540C\u4E00\u500B\u548C\u5F26\u6BCF\u6B21\u807D\u8D77\u4F86\u90FD\u300C\u5230\u5E95\u300D\u6642\u3002",
-        tuning: "standard"
-      }
-    }
-  };
-
-  // node_modules/zod/v3/external.js
+  // ../../../../../native/engine-src/node_modules/zod/v3/external.js
   var external_exports = {};
   __export(external_exports, {
     BRAND: () => BRAND,
@@ -6641,7 +6691,7 @@
     void: () => voidType
   });
 
-  // node_modules/zod/v3/helpers/util.js
+  // ../../../../../native/engine-src/node_modules/zod/v3/helpers/util.js
   var util;
   (function(util2) {
     util2.assertEqual = (_) => {
@@ -6775,7 +6825,7 @@
     }
   };
 
-  // node_modules/zod/v3/ZodError.js
+  // ../../../../../native/engine-src/node_modules/zod/v3/ZodError.js
   var ZodIssueCode = util.arrayToEnum([
     "invalid_type",
     "invalid_literal",
@@ -6893,7 +6943,7 @@
     return error;
   };
 
-  // node_modules/zod/v3/locales/en.js
+  // ../../../../../native/engine-src/node_modules/zod/v3/locales/en.js
   var errorMap = (issue, _ctx) => {
     let message;
     switch (issue.code) {
@@ -6996,7 +7046,7 @@
   };
   var en_default = errorMap;
 
-  // node_modules/zod/v3/errors.js
+  // ../../../../../native/engine-src/node_modules/zod/v3/errors.js
   var overrideErrorMap = en_default;
   function setErrorMap(map) {
     overrideErrorMap = map;
@@ -7005,7 +7055,7 @@
     return overrideErrorMap;
   }
 
-  // node_modules/zod/v3/helpers/parseUtil.js
+  // ../../../../../native/engine-src/node_modules/zod/v3/helpers/parseUtil.js
   var makeIssue = (params) => {
     const { data, path, errorMaps, issueData } = params;
     const fullPath = [...path, ...issueData.path || []];
@@ -7115,14 +7165,14 @@
   var isValid = (x) => x.status === "valid";
   var isAsync = (x) => typeof Promise !== "undefined" && x instanceof Promise;
 
-  // node_modules/zod/v3/helpers/errorUtil.js
+  // ../../../../../native/engine-src/node_modules/zod/v3/helpers/errorUtil.js
   var errorUtil;
   (function(errorUtil2) {
     errorUtil2.errToObj = (message) => typeof message === "string" ? { message } : message || {};
     errorUtil2.toString = (message) => typeof message === "string" ? message : message == null ? void 0 : message.message;
   })(errorUtil || (errorUtil = {}));
 
-  // node_modules/zod/v3/types.js
+  // ../../../../../native/engine-src/node_modules/zod/v3/types.js
   var ParseInputLazyPath = class {
     constructor(parent, value, path, key) {
       this._cachedPath = [];
@@ -10724,25 +10774,6 @@
     ),
     instruments: external_exports.record(external_exports.any())
   });
-  var VoicingIdeasSchema = external_exports.object({
-    voicingIdeas: external_exports.record(
-      external_exports.object({
-        name: external_exports.string(),
-        idea: external_exports.string(),
-        how: external_exports.string(),
-        // 六弦示意按法(低→高，-1 悶弦／0 空弦／n 品)；開放調弦文字卡設 null。
-        demoFrets: external_exports.array(external_exports.number().int().min(-1).max(24)).length(6).nullable(),
-        context: external_exports.string(),
-        tuning: external_exports.enum(["standard", "drop_d", "dadgad"]).default("standard"),
-        // 試聽時要套用的 capo 格數(docs/30 B1);只有 capo-color 這類「demoFrets 是開放指型、
-        // 實際發聲靠夾 capo 位移」的卡需要非 0，其餘卡預設 0(不影響試聽)。
-        previewCapo: external_exports.number().int().min(0).max(12).default(0),
-        // 前後對照用的「改之前」按法(docs/31 J6)；規則同 demoFrets，選填，只有需要對照教學的
-        // 卡才有值(如 sus4-hold 對照普通大三和弦)；固定不套 previewCapo，試聽一律 capo=0。
-        beforeFrets: external_exports.array(external_exports.number().int().min(-1).max(24)).length(6).nullable().optional()
-      })
-    )
-  });
   var MixReferenceSchema = external_exports.object({
     loudnessTargets: external_exports.record(external_exports.any()),
     compressionStarters: external_exports.record(external_exports.any()),
@@ -10766,8 +10797,6 @@
   var instruments = InstrumentsSchema.parse(instruments_default);
   var frequencyGuide = FrequencyGuideSchema.parse(frequency_guide_default);
   var mixReference = MixReferenceSchema.parse(mix_reference_default);
-  var voicingIdeas = VoicingIdeasSchema.parse(voicing_ideas_default);
-  var voicingIdeasList = Object.entries(voicingIdeas.voicingIdeas).map(([id, v]) => ({ id, ...v }));
   var genreList = Object.entries(genres.genres).map(([id, g]) => ({
     id,
     zh: g.zh,
@@ -10805,11 +10834,12 @@
     // 文件式寫歌(docs/17):和弦符號 ↔ 羅馬級數 / 符號直接取 MIDI
     symbolToRoman: (symbol, key, mode) => symbolToRoman(symbol, key, mode),
     chordMidiFromSymbol: (symbol, octave2 = 4) => chordMidiFromSymbol(symbol, octave2),
+    // 改按法的起點:和弦符號直接排把位(斜線和弦、調外和弦也有)
+    fretsFromSymbol: (symbol) => fretsFromSymbol(symbol),
     progressionsFor: (genreId) => progressionsFor(genreId),
     genreList: () => genreList,
     drumPatternsFor: (genreId) => drumPatternsFor(genreId),
-    feelings: () => feelingList,
-    voicingIdeas: () => voicingIdeasList
+    feelings: () => feelingList
   };
   function call(name2, argsJson) {
     const args = argsJson ? JSON.parse(argsJson) : [];

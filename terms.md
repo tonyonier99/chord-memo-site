@@ -27,7 +27,7 @@ permalink: /terms/
 
 ## 音源授權
 
-本 App 內建音色取自 MuseScore General SoundFont（MIT 授權），完整授權文字可在 App 內「設定 > 音源授權」查看。
+本 App 內建音色取自 MuseScore General SoundFont（MIT 授權），完整授權文字可在 App 內「設定 > 開源授權」查看。
 
 ## 免責
 

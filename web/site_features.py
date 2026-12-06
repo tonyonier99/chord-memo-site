@@ -28,7 +28,7 @@ def _groups() -> list[dict]:
     return [
         {"anchor": "inspiration", "name": "靈感", "title": "想到什麼，先記下來", "lead": ins["lead"], "items": seeds + [
             ("tray.full", "靈感匣", _EXTRA["靈感匣"]),
-            ("repeat", "回來聽聽你的歌", _EXTRA["回來聽聽你的歌"])]},
+            ("repeat", "回來聽聽你的歌（Pro）", _EXTRA["回來聽聽你的歌（Pro）"])]},
         {"anchor": "chords", "name": "和弦", "title": "彈出獨特和弦，也存得起來",  # 站長 11-13
          "lead": "按出你自己的按法，它會幫你認出這是什麼和弦。",  # 站長 11-13 定位
          "items": [
@@ -47,7 +47,7 @@ def _groups() -> list[dict]:
             ("metronome", tools["metronome"]["title"], tools["metronome"]["lead"]),
             ("guitars", tools["tuner"]["title"], tools["tuner"]["lead"])]},
         {"anchor": "more", "name": "其他", "title": "其他", "lead": "", "items": [
-            ("lock.fill", "iCloud 同步（可選）", _EXTRA["iCloud 同步（可選）"]),
+            ("lock.fill", "iCloud 同步", _EXTRA["iCloud 同步"]),
             ("trash", "最近刪除", _EXTRA["最近刪除"])]},
     ]
 
