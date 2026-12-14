@@ -43,7 +43,7 @@ section[id] { scroll-margin-top:84px; }
 
 
 def price_line() -> str:
-    """下載頁一行版：月訂 NT$90・年訂 NT$990・永久版 NT$1,990。"""
+    """下載頁一行版：月訂 NT$150・年訂 NT$1,290・永久版 NT$2,490。"""
     return "・".join(f"{name.removeprefix(PRO_NAME).strip()} {price}" for name, price, _ in PRO_PRICES)
 
 

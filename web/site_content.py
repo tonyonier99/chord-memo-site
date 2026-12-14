@@ -90,9 +90,9 @@ EXTRAS = [
 ]
 
 # Pro：方案說明；terms.md 付費方案
-# 方案名稱與價格：DemoPro.storekit displayName／displayPrice（= docs/33 2026-11-04 改價，站長 2026-11-11 確認）；
+# 方案名稱與價格：DemoPro.storekit displayName／displayPrice（= docs/60 第零節 2026-12-14 改價，站長本人定）；
 # 第三欄是付費牆方案列下方那行（PlanSavings.swift yearlyNote／lifetimeNote）
-PRO_PRICES = [("和弦備忘錄 Pro 月訂", "NT$90", ""), ("和弦備忘錄 Pro 年訂", "NT$990", "比月訂省 1 個月"),
-              ("和弦備忘錄 Pro 永久版", "NT$1,990", "不到兩年的月費")]
+PRO_PRICES = [("和弦備忘錄 Pro 月訂", "NT$150", ""), ("和弦備忘錄 Pro 年訂", "NT$1,290", "比月訂省 3 個月"),
+              ("和弦備忘錄 Pro 永久版", "NT$2,490", "不到兩年的月費")]
 PRO_PLANS = "和弦備忘錄 Pro 提供月訂閱、年訂閱與一次買斷三種方案。"  # terms.md；站長 11-13 拿掉「解鎖的功能相同」
 FREE_TIER = "免費版可以完成一張 EP：建立並編輯 6 首作品。"  # terms.md（數字隨 FreeTier.demoLimit，改額度時要跟著改）
