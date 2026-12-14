@@ -1,4 +1,4 @@
-"""功能頁（清單在 site_features.py）、下載頁、404。"""
+"""功能頁（清單在 site_features.py）、價格頁、下載頁、404。"""
 from site_content import (
     APP_NAME, APP_STORE_URL, CONTACT_EMAIL, FREE_TIER,
     PRO_NAME, PRO_PLANS, PRO_PRICES, REQUIREMENT, STORE_PLACEHOLDER, TAGLINE,
@@ -30,6 +30,8 @@ section[id] { scroll-margin-top:84px; }
 .price-row div { background:var(--bg); border:1px solid var(--line); border-radius:14px; padding:0.8rem 0.9rem; }
 .price-row b { display:block; font-size:0.9rem; } .price-row strong { display:block; font-size:1.35rem; margin-top:0.2rem; }
 .price-row small { color:var(--sub); font-size:0.82rem; }
+.pro-link { justify-content:center; }
+.pricing { padding-bottom:clamp(3.5rem,8vw,6rem); }
 .dl-card { max-width:680px; margin:2rem auto 0; padding:2rem 1.5rem; text-align:center; }
 .dl-card img { width:112px; height:112px; border-radius:26px; margin:0 auto 1rem; box-shadow:var(--shadow); }
 .dl-card h2 { font-size:1.5rem; }
@@ -52,17 +54,29 @@ def price_row() -> str:
     return f'<div class="price-row">{cells}</div>'
 
 
-def pro_band() -> str:
+PRICING_TITLE = "價格"  # 站長 2026-12-14：價格獨立一頁；選單、頁名、功能頁的連結都用這兩個字
+PRICING_PATH = "pricing/"
+
+
+def pro_link_band(root: str) -> str:
+    """功能頁尾：Pro 一句話＋連到價格頁（對照表與價格搬到價格頁）。"""
     return (f'<section class="sc-band tint" id="pro"><div class="sc-in"><div class="sc-sec-head" data-reveal>'
             f'<h2>{esc(PRO_NAME)}</h2><p>{esc(PRO_PLANS)}</p></div>'
-            f'<div class="card pro-box" data-reveal><h3>免費版</h3><p>{esc(FREE_TIER)}</p>'
-            f'<h3>免費版與 Pro 對照</h3>{compare_table(PRO_NAME)}'
-            f'<h3>價格</h3>{price_row()}</div></div></section>')
+            f'<div class="sc-actions pro-link" data-reveal><a class="btn" href="{root}{PRICING_PATH}">{esc(PRICING_TITLE)}</a></div>'
+            '</div></section>')
 
 
 def features_body(root: str) -> str:
     """站長 2026-11-12：功能頁改成完整功能清單、不放手機（site_features.py）。"""
-    return feature_list(pro_band(), PRO_NAME)
+    return feature_list(pro_link_band(root), f'<a href="{root}{PRICING_PATH}">{esc(PRICING_TITLE)}</a>')
+
+
+def pricing_body(root: str) -> str:
+    """價格頁：免費版那句、免費版與 Pro 對照、三個方案的價格（文案都是原本功能頁尾的，沒有新寫）。"""
+    return (f'<section class="pg-head"><div class="sc-in"><h1>{esc(PRICING_TITLE)}</h1><p>{esc(PRO_PLANS)}</p></div></section>'
+            f'<div class="sc-in pricing"><div class="card pro-box" data-reveal><h3>{esc(PRICING_TITLE)}</h3>{price_row()}'
+            f'<h3>免費版</h3><p>{esc(FREE_TIER)}</p>'
+            f'<h3>免費版與 Pro 對照</h3>{compare_table(PRO_NAME)}</div></div>')
 
 
 def store_button() -> str:

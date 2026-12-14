@@ -33,10 +33,10 @@ from site_creator import CREATOR_CSS, CREATOR_JS, creator_body
 from site_store import store_js
 from site_store_home import WELCOME_CSS
 from site_templates import TEMPLATES_CSS, templates_body
-from site_content import APP_ICON, APP_NAME, CHORD_APP_DIR, INTRO, PRO_NAME, SITE_BASE, TAGLINE
+from site_content import APP_ICON, APP_NAME, CHORD_APP_DIR, INTRO, PRO_NAME, PRO_PLANS, SITE_BASE, TAGLINE
 from site_legal import LEGAL_CSS, legal_body, read_markdown
 from site_motion import MOTION_CSS, MOTION_JS
-from site_pages import PAGES_CSS, download_body, features_body, not_found_body
+from site_pages import PAGES_CSS, PRICING_PATH, PRICING_TITLE, download_body, features_body, not_found_body, pricing_body
 from site_home import home_body
 from site_home_pro import HOME_PRO_CSS
 from site_home_steps import STEPS_CSS
@@ -73,6 +73,12 @@ def build_features() -> Path:
     html = page("功能", f"{TAGLINE}：靈感、錄音、編曲、和弦與 {PRO_NAME}。", features_body("../"), root="../", path="features/",
                 section="features", extra_css=COMMON_CSS + PAGES_CSS, tail=MOTION_JS)
     return write("features/index.html", html)
+
+
+def build_pricing() -> Path:
+    html = page(PRICING_TITLE, PRO_PLANS, pricing_body("../"), root="../", path=PRICING_PATH, section="pricing",
+                extra_css=COMMON_CSS + PAGES_CSS, tail=MOTION_JS)
+    return write(f"{PRICING_PATH}index.html", html)
 
 
 def build_download() -> Path:
@@ -131,7 +137,7 @@ def main() -> int:
     OUT.mkdir(parents=True)
     try:
         assets = copy_assets()
-        pages = [build_home(), build_features(), build_templates(), build_creator(), build_download(),
+        pages = [build_home(), build_features(), build_pricing(), build_templates(), build_creator(), build_download(),
                  *[build_legal(slug, name) for slug, name in LEGAL_PAGES]]
         crawl = write_crawl_files(OUT, pages)  # sitemap 只列正式頁，不含 404
         pages.append(build_404())

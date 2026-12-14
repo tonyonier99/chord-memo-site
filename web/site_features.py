@@ -66,13 +66,13 @@ def _section(g: dict, index: int, total: int) -> str:
             f'<h2>{esc(g["title"])}</h2>{lead}</div><ul class="ft-grid" data-reveal>{tiles}</ul></div></section>')
 
 
-def feature_list(pro_html: str, pro_name: str) -> str:
+def feature_list(tail_html: str, jump_extra: str) -> str:
     groups = _groups()
-    jump = "".join(f'<a href="#{g["anchor"]}">{esc(g["name"])}</a>' for g in groups) + f'<a href="#pro">{esc(pro_name)}</a>'
+    jump = "".join(f'<a href="#{g["anchor"]}">{esc(g["name"])}</a>' for g in groups) + jump_extra
     head = (f'<section class="pg-head"><div class="sc-in"><h1>功能</h1><p>{esc(TAGLINE)}</p>'
             f'<nav class="jump" aria-label="跳到功能">{jump}</nav></div></section>')
     body = "".join(_section(g, i, len(groups)) for i, g in enumerate(groups))
-    return head + f'<div class="ft-wrap">{body}</div>' + pro_html
+    return head + f'<div class="ft-wrap">{body}</div>' + tail_html
 
 
 FEATURES_CSS = ICON_CSS + """

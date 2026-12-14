@@ -68,7 +68,7 @@ def esc(text: str) -> str:
     return escape(text, quote=True)
 
 
-NAV_ITEMS = [("features", "功能", "features/"), ("templates", "範本", "templates/"), ("creator", "創作者", "creator/"), ("support", "支援", "support/")]
+NAV_ITEMS = [("features", "功能", "features/"), ("pricing", "價格", "pricing/"), ("templates", "範本", "templates/"), ("creator", "創作者", "creator/"), ("support", "支援", "support/")]
 FOOT_ITEMS = [("隱私政策", "privacy/"), ("使用條款", "terms/"), ("支援", "support/")]
 
 
