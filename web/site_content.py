@@ -54,13 +54,13 @@ FEATURES = [
     },
     {
         "anchor": "arrange", "eyebrow": "編曲", "demo": "arrange",
-        "title": "一軌一軌疊上去",  # 站長 11-12 改寫（WorkspaceTab「編曲」）
+        "title": "多軌疊錄，一層一層編出來",  # 站長 2026-12-16 定案（跟 App Store 預覽影片同一句）
         "lead": "主錄音是編曲的第一軌。錄好之後回到這裡，就能一軌一軌疊上去。",  # ArrangeTabView.swift
         "points": [],  # 站長 11-13：不寫匯入電腦檔（跟「進錄音室前」的初衷打架）
     },
     {
         "anchor": "chart", "eyebrow": "和弦", "demo": "chart",
-        "title": "和弦譜，照著就彈得出來",  # 站長 11-12 改寫
+        "title": "和弦、歌詞，完整記在一起",  # 站長 2026-12-16 定案（跟 App Store 預覽影片同一句）
         # 站長 11-12 草稿：示範歌是純音樂 → 拿掉「點歌詞列寫詞」；和弦譜元件本身就是展示，不再條列
         "lead": "點小節填和弦，主歌副歌一段一段排好，整份譜一眼看完。",  # 站長 11-12 改寫（ChartTabView.swift 操作）
         "points": [],

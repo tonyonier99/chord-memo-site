@@ -26,7 +26,7 @@ def _groups() -> list[dict]:
     tools = {t["anchor"]: t for t in TOOL_BANDS}
     seeds = [(_SEED_ICONS[k], k, d) for k, d in STRINGS["seed_rows"]]
     return [
-        {"anchor": "inspiration", "name": "靈感", "title": "想到什麼，先記下來", "lead": ins["lead"], "items": seeds + [
+        {"anchor": "inspiration", "name": "靈感", "title": "任何靈感，都能記錄", "lead": ins["lead"], "items": seeds + [
             ("tray.full", "靈感匣", _EXTRA["靈感匣"]),
             ("repeat", "回來聽聽你的歌（Pro）", _EXTRA["回來聽聽你的歌（Pro）"])]},
         {"anchor": "chords", "name": "和弦", "title": "彈出獨特和弦，也存得起來",  # 站長 11-13
