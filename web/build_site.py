@@ -19,9 +19,12 @@
 - site_legal.py    隱私政策、使用條款、支援（讀 chord-memo-site 現有 .md，內文不改）
 - site_favicon.py  分頁圖示：App icon 裁圓角（favicon-32/48/180）＋ apple-touch-icon
 - site_seo.py      搜尋引擎收錄：sitemap.xml、robots.txt（canonical／noindex 在 site_theme.seo_head）
+- site_i18n.py     英文版的網址規則（/en/…）、語言切換、hreflang、把中文頁換成英文的做法
+- site_en_text.py  英文版的字；site_en_build.py 英文版各頁；web版/en/*.md 英文法務三頁原稿
 
 網址沿用現有 Jekyll 站的 /privacy/、/terms/、/support/（App 的 Info.plist 指向這些網址），
 其餘頁同樣用「資料夾/index.html」。404 頁可能出現在任何路徑，所以連結用網站絕對路徑 SITE_BASE。
+英文頁放在 en/ 底下（en/、en/support/ …），中文網址不變。
 """
 import shutil
 import sys
@@ -30,6 +33,7 @@ from pathlib import Path
 from site_app_data import engine_path
 from site_bands import BANDS_CSS, app_scripts
 from site_creator import CREATOR_CSS, CREATOR_JS, creator_body
+from site_en_build import build_en_pages
 from site_store import store_js
 from site_store_home import WELCOME_CSS
 from site_templates import TEMPLATES_CSS, templates_body
@@ -138,7 +142,7 @@ def main() -> int:
     try:
         assets = copy_assets()
         pages = [build_home(), build_features(), build_pricing(), build_templates(), build_creator(), build_download(),
-                 *[build_legal(slug, name) for slug, name in LEGAL_PAGES]]
+                 *[build_legal(slug, name) for slug, name in LEGAL_PAGES], *build_en_pages(write, REPO / "en")]
         crawl = write_crawl_files(OUT, pages)  # sitemap 只列正式頁，不含 404
         pages.append(build_404())
     except (FileNotFoundError, ValueError) as error:

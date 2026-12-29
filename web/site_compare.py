@@ -6,10 +6,12 @@
 - 編曲 2 軌／6 軌：OverdubGate.swift、ArrangeLaneLock.swift（App 兩種說法「層」「軌」，網站統一用「軌」）
 - 每首編曲 1 份／多份：PaywallView.swift multipleArrangements 說明
 - 效果器：OverdubGate.swift（免費＝預設風格、強度、音量、Pan；Pro＝單獨調整六種效果與專業模式、整首 Limiter）
+- 吉他／貝斯：docs/62 R380 第 3 點、R139（1.1 版；使用者 2026-12-29 定稿）；十二個＝RigTones.swift 的現成音色
 - 分享混音、和弦譜圖片與 ChordPro 免費：OverdubGate exportMix、OthersView.swift（沒有權益檢查）
 - 匯出分軌：StemExportSheet.swift「每軌一個 WAV，打包成 ZIP」
 - 傳送副本：SongSendCopy.swift（傳送要 Pro；收到、匯入免費但算進 6 首）
-- 進階搜尋、安靜回訪：PaywallView.swift 對應理由的說明
+- 智慧回訪：SettingsView.swift（Pro；docs/62 R338）。進階搜尋已整個拿掉（docs/62 R342），不列
+- 錄音室處理的「角色」已拿掉（StudioCache.swift 2026-12-10），不列
 - 2026-12-06 對過 App：錄音室處理、智慧混音（OverdubGate.swift canUseStudioPro／canSmartMix）、母帶與 WAV 分享（MasterGate）是 Pro；
   循環播放一段改成免費（使用者 12-06 裁決）；範例歌改過就算進 6 首（同日裁決）。
 不列：版本上限／收藏版本（付費牆文案還在，但程式沒有任何地方會叫出來）、回到起點／版本比較／標籤（10-10 裁決撤下）。
@@ -24,7 +26,8 @@ COMPARE = [
     ("編曲軌數", "2 軌（原始錄音＋1 軌）", "6 軌（原始錄音＋5 軌）"),
     ("每首歌的編曲", "保留 1 份", "可保留不同錄音的編曲"),
     ("效果器", "所有預設風格、效果強度、音量、Pan", "再加上單獨調整 Noise Gate、EQ、Compressor、Overdrive、Delay、Reverb 與專業模式，整首 Limiter 自己決定"),
-    ("錄音室處理", "音量對齊", "再加上降噪、音色修正、去齒音、角色"),
+    ("吉他／貝斯", "十二個現成音色、監聽、錄音延遲", "再加上換音箱、轉旋鈕、移動麥克風、存自己的音色"),
+    ("錄音室處理", "音量對齊", "再加上降噪、音色修正、去齒音"),
     ("智慧混音", NO, "一鍵擺好整首混音"),
     ("母帶", NO, "母帶處理、整體音色、黏合壓縮"),
     ("分享混音", "可以（m4a）", "m4a 或 WAV"),
@@ -32,8 +35,7 @@ COMPARE = [
     ("匯出分軌", NO, "每軌一個 WAV，打包成 ZIP"),
     ("整首歌的副本", "可以收、可以匯入（算進 6 首）", "也能傳送給別人"),
     ("循環播放一段", "可以", "可以"),
-    ("搜尋", "基本搜尋與篩選", "再加上依重點與久未回訪篩選"),
-    ("安靜回訪", NO, "每週挑一首還沒完成的歌，提醒你回來聽"),
+    ("智慧回訪", NO, "每週挑一首還沒完成的歌，提醒你回來聽"),
 ]
 
 COMPARE_CSS = """

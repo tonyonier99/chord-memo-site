@@ -5,7 +5,7 @@
       __defProp(target, name2, { get: all4[name2], enumerable: true });
   };
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/pitch/dist/index.mjs
+  // node_modules/@tonaljs/pitch/dist/index.mjs
   function isNamedPitch(src) {
     return src !== null && typeof src === "object" && "name" in src && typeof src.name === "string" ? true : false;
   }
@@ -41,7 +41,7 @@
     return i < 0 ? 7 + i : i;
   }
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/pitch-interval/dist/index.mjs
+  // node_modules/@tonaljs/pitch-interval/dist/index.mjs
   var fillStr = (s, n) => Array(Math.abs(n) + 1).join(s);
   var NoInterval = Object.freeze({
     empty: true,
@@ -146,7 +146,7 @@
     }
   }
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/pitch-note/dist/index.mjs
+  // node_modules/@tonaljs/pitch-note/dist/index.mjs
   var fillStr2 = (s, n) => Array(Math.abs(n) + 1).join(s);
   var NoNote = Object.freeze({
     empty: true,
@@ -230,7 +230,7 @@
     return oct || oct === 0 ? pc + oct : pc;
   }
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/pitch-distance/dist/index.mjs
+  // node_modules/@tonaljs/pitch-distance/dist/index.mjs
   function transpose(noteName, intervalName) {
     const note2 = note(noteName);
     const intervalCoord = Array.isArray(intervalName) ? intervalName : interval(intervalName).coord;
@@ -265,7 +265,7 @@
     return coordToInterval([fifths, octs], forceDescending).name;
   }
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/chord/dist/index.mjs
+  // node_modules/@tonaljs/chord/dist/index.mjs
   var dist_exports = {};
   __export(dist_exports, {
     chord: () => chord,
@@ -283,7 +283,7 @@
     transpose: () => transpose2
   });
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/collection/dist/index.mjs
+  // node_modules/@tonaljs/collection/dist/index.mjs
   function rotate(times, arr) {
     const len = arr.length;
     const n = (times % len + len) % len;
@@ -293,7 +293,7 @@
     return arr.filter((n) => n === 0 || n);
   }
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/pcset/dist/index.mjs
+  // node_modules/@tonaljs/pcset/dist/index.mjs
   var EmptyPcset = {
     empty: true,
     name: "",
@@ -392,7 +392,7 @@
     return binary.join("");
   }
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/chord-type/dist/index.mjs
+  // node_modules/@tonaljs/chord-type/dist/index.mjs
   var CHORDS = [
     // ==Major==
     ["1P 3M 5P", "major", "M ^  maj"],
@@ -572,7 +572,7 @@
   );
   dictionary.sort((a, b) => a.setNum - b.setNum);
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/chord-detect/dist/index.mjs
+  // node_modules/@tonaljs/chord-detect/dist/index.mjs
   var namedSet = (notes2) => {
     const pcToName = notes2.reduce((record, n) => {
       const chroma3 = note(n).chroma;
@@ -646,7 +646,7 @@
     return found;
   }
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/interval/dist/index.mjs
+  // node_modules/@tonaljs/interval/dist/index.mjs
   var IQ = "P m M m M P d P m M m M".split(" ");
   var add2 = combinator((a, b) => [a[0] + b[0], a[1] + b[1]]);
   var subtract = combinator((a, b) => [a[0] - b[0], a[1] - b[1]]);
@@ -661,7 +661,7 @@
     };
   }
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/scale-type/dist/index.mjs
+  // node_modules/@tonaljs/scale-type/dist/index.mjs
   var SCALES = [
     // Basic scales
     ["1P 2M 3M 5P 6M", "major pentatonic", "pentatonic"],
@@ -838,7 +838,7 @@
     ([ivls, name2, ...aliases]) => add3(ivls.split(" "), name2, aliases)
   );
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/chord/dist/index.mjs
+  // node_modules/@tonaljs/chord/dist/index.mjs
   var NoChord = {
     empty: true,
     name: "",
@@ -989,7 +989,7 @@
     chord
   };
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/duration-value/dist/index.mjs
+  // node_modules/@tonaljs/duration-value/dist/index.mjs
   var DATA = [
     [
       0.125,
@@ -1025,7 +1025,7 @@
     });
   }
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/key/dist/index.mjs
+  // node_modules/@tonaljs/key/dist/index.mjs
   var dist_exports3 = {};
   __export(dist_exports3, {
     default: () => index_default3,
@@ -1036,7 +1036,7 @@
     minorKeyChords: () => minorKeyChords
   });
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/note/dist/index.mjs
+  // node_modules/@tonaljs/note/dist/index.mjs
   var dist_exports2 = {};
   __export(dist_exports2, {
     accidentals: () => accidentals,
@@ -1071,7 +1071,7 @@
     transposeOctaves: () => transposeOctaves
   });
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/midi/dist/index.mjs
+  // node_modules/@tonaljs/midi/dist/index.mjs
   var L2 = Math.log(2);
   var L440 = Math.log(440);
   function freqToMidi(freq2) {
@@ -1092,7 +1092,7 @@
     return pc + o;
   }
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/note/dist/index.mjs
+  // node_modules/@tonaljs/note/dist/index.mjs
   var NAMES = ["C", "D", "E", "F", "G", "A", "B"];
   var toName = (n) => n.name;
   var onlyNotes = (array) => array.map(note).filter((n) => !n.empty);
@@ -1215,7 +1215,7 @@
     enharmonic
   };
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/roman-numeral/dist/index.mjs
+  // node_modules/@tonaljs/roman-numeral/dist/index.mjs
   var NoRomanNumeral = { empty: true, name: "", chordType: "" };
   var cache4 = {};
   function get6(src) {
@@ -1255,7 +1255,7 @@
     };
   }
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/key/dist/index.mjs
+  // node_modules/@tonaljs/key/dist/index.mjs
   var Empty = Object.freeze([]);
   var NoKey = {
     type: "major",
@@ -1472,7 +1472,7 @@
   }
   var index_default3 = { majorKey, majorTonicFromKeySignature, minorKey };
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/mode/dist/index.mjs
+  // node_modules/@tonaljs/mode/dist/index.mjs
   var MODES = [
     [0, 2773, 0, "ionian", "", "Maj7", "major"],
     [1, 2902, 2, "dorian", "m", "m7"],
@@ -1533,7 +1533,7 @@
   var triads = chords(MODES.map((x) => x[4]));
   var seventhChords = chords(MODES.map((x) => x[5]));
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/progression/dist/index.mjs
+  // node_modules/@tonaljs/progression/dist/index.mjs
   var dist_exports4 = {};
   __export(dist_exports4, {
     default: () => index_default4,
@@ -1556,7 +1556,7 @@
   }
   var index_default4 = { fromRomanNumerals, toRomanNumerals };
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/voice-leading/dist/index.mjs
+  // node_modules/@tonaljs/voice-leading/dist/index.mjs
   var topNoteDiff = (voicings, lastVoicing) => {
     if (!lastVoicing || !lastVoicing.length) {
       return voicings[0];
@@ -1569,7 +1569,7 @@
     topNoteDiff
   };
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/voicing-dictionary/dist/index.mjs
+  // node_modules/@tonaljs/voicing-dictionary/dist/index.mjs
   var triads2 = {
     M: ["1P 3M 5P", "3M 5P 8P", "5P 8P 10M"],
     m: ["1P 3m 5P", "3m 5P 8P", "5P 8P 10m"],
@@ -1632,11 +1632,11 @@
     defaultDictionary
   };
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/voicing/dist/index.mjs
+  // node_modules/@tonaljs/voicing/dist/index.mjs
   var defaultDictionary2 = index_default6.all;
   var defaultVoiceLeading = index_default5.topNoteDiff;
 
-  // ../../../../../native/engine-src/node_modules/@tonaljs/core/dist/index.mjs
+  // node_modules/@tonaljs/core/dist/index.mjs
   function deprecate(original, alternative, fn) {
     return function(...args) {
       console.warn(`${original} is deprecated. Use ${alternative}.`);
@@ -1979,10 +1979,16 @@
     return spanOk && fingersNeeded(frets) <= SHAPE_FINGERS;
   }
   function slashVoicing(chordTones, bassChroma, open = STD_OPEN) {
-    var _a, _b;
+    var _a;
     const chromas = chordTones.map((n) => dist_exports2.chroma(n)).filter((c) => c != null);
     if (!chromas.length) return null;
-    return (_b = (_a = searchShape(chromas, open, bassChroma)) != null ? _a : searchShape(chromas, open, bassChroma, { mixOpens: true })) != null ? _b : searchShape(chromas, open, bassChroma, { mixOpens: true, rootless: true });
+    return (_a = rootedSlashVoicing(chordTones, bassChroma, open)) != null ? _a : searchShape(chromas, open, bassChroma, { mixOpens: true, rootless: true });
+  }
+  function rootedSlashVoicing(chordTones, bassChroma, open = STD_OPEN) {
+    var _a;
+    const chromas = chordTones.map((n) => dist_exports2.chroma(n)).filter((c) => c != null);
+    if (!chromas.length) return null;
+    return (_a = searchShape(chromas, open, bassChroma)) != null ? _a : searchShape(chromas, open, bassChroma, { mixOpens: true });
   }
 
   // src/engine/tuning.ts
@@ -2103,6 +2109,7 @@
   var BASS_STRINGS = 3;
   var BASS_REACH = 3;
   var BASS_OPEN_LIMIT = 4;
+  var ROOT_REACH_UP = 1;
   function withBass(shape, open, bassChroma) {
     for (let i = 0; i < Math.min(BASS_STRINGS, open.length); i++) {
       const fret = ((bassChroma - open[i]) % 12 + 12) % 12;
@@ -2129,7 +2136,18 @@
     if (!hasBass) return shape;
     const swapped = withBass(shape, tuning.open, bassChroma);
     const sounding = swapped.filter((f) => f != null).length;
-    return bassIsLowest(swapped, tuning.open, bassChroma) && isPlayableShape(swapped) && sounding >= MIN_STRINGS ? swapped : (_a = slashVoicing(notes2, bassChroma, tuning.open)) != null ? _a : swapped;
+    if (!(bassIsLowest(swapped, tuning.open, bassChroma) && isPlayableShape(swapped) && sounding >= MIN_STRINGS)) {
+      return (_a = slashVoicing(notes2, bassChroma, tuning.open)) != null ? _a : swapped;
+    }
+    if (hasTone(swapped, tuning.open, dist_exports2.chroma(notes2[0]))) return swapped;
+    const rooted = rootedSlashVoicing(notes2, bassChroma, tuning.open);
+    return rooted && topFret(rooted) <= topFret(swapped) + ROOT_REACH_UP ? rooted : swapped;
+  }
+  function hasTone(shape, open, chroma3) {
+    return shape.some((f, i) => f != null && (open[i] + f) % 12 === chroma3);
+  }
+  function topFret(shape) {
+    return Math.max(...shape.filter((f) => f != null));
   }
 
   // data/transitions.json
@@ -6579,7 +6597,7 @@
     }
   };
 
-  // ../../../../../native/engine-src/node_modules/zod/v3/external.js
+  // node_modules/zod/v3/external.js
   var external_exports = {};
   __export(external_exports, {
     BRAND: () => BRAND,
@@ -6691,7 +6709,7 @@
     void: () => voidType
   });
 
-  // ../../../../../native/engine-src/node_modules/zod/v3/helpers/util.js
+  // node_modules/zod/v3/helpers/util.js
   var util;
   (function(util2) {
     util2.assertEqual = (_) => {
@@ -6825,7 +6843,7 @@
     }
   };
 
-  // ../../../../../native/engine-src/node_modules/zod/v3/ZodError.js
+  // node_modules/zod/v3/ZodError.js
   var ZodIssueCode = util.arrayToEnum([
     "invalid_type",
     "invalid_literal",
@@ -6943,7 +6961,7 @@
     return error;
   };
 
-  // ../../../../../native/engine-src/node_modules/zod/v3/locales/en.js
+  // node_modules/zod/v3/locales/en.js
   var errorMap = (issue, _ctx) => {
     let message;
     switch (issue.code) {
@@ -7046,7 +7064,7 @@
   };
   var en_default = errorMap;
 
-  // ../../../../../native/engine-src/node_modules/zod/v3/errors.js
+  // node_modules/zod/v3/errors.js
   var overrideErrorMap = en_default;
   function setErrorMap(map) {
     overrideErrorMap = map;
@@ -7055,7 +7073,7 @@
     return overrideErrorMap;
   }
 
-  // ../../../../../native/engine-src/node_modules/zod/v3/helpers/parseUtil.js
+  // node_modules/zod/v3/helpers/parseUtil.js
   var makeIssue = (params) => {
     const { data, path, errorMaps, issueData } = params;
     const fullPath = [...path, ...issueData.path || []];
@@ -7165,14 +7183,14 @@
   var isValid = (x) => x.status === "valid";
   var isAsync = (x) => typeof Promise !== "undefined" && x instanceof Promise;
 
-  // ../../../../../native/engine-src/node_modules/zod/v3/helpers/errorUtil.js
+  // node_modules/zod/v3/helpers/errorUtil.js
   var errorUtil;
   (function(errorUtil2) {
     errorUtil2.errToObj = (message) => typeof message === "string" ? { message } : message || {};
     errorUtil2.toString = (message) => typeof message === "string" ? message : message == null ? void 0 : message.message;
   })(errorUtil || (errorUtil = {}));
 
-  // ../../../../../native/engine-src/node_modules/zod/v3/types.js
+  // node_modules/zod/v3/types.js
   var ParseInputLazyPath = class {
     constructor(parent, value, path, key) {
       this._cachedPath = [];

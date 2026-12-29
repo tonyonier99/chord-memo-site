@@ -1,7 +1,7 @@
 """功能頁（清單在 site_features.py）、價格頁、下載頁、404。"""
 from site_content import (
     APP_NAME, APP_STORE_URL, CONTACT_EMAIL, FREE_TIER,
-    PRO_NAME, PRO_PLANS, PRO_PRICES, REQUIREMENT, STORE_PLACEHOLDER, TAGLINE,
+    PRO_NAME, PRO_PLANS, PRO_PRICES, REQUIREMENT, STORE_PLACEHOLDER, STORE_PRICE_NOTE, TAGLINE,
 )
 from site_compare import COMPARE_CSS, compare_table
 from site_features import FEATURES_CSS, feature_list
@@ -71,10 +71,10 @@ def features_body(root: str) -> str:
     return feature_list(pro_link_band(root), f'<a href="{root}{PRICING_PATH}">{esc(PRICING_TITLE)}</a>')
 
 
-def pricing_body(root: str) -> str:
+def pricing_body(root: str, show_prices: bool = True) -> str:
     """價格頁：免費版那句、免費版與 Pro 對照、三個方案的價格（文案都是原本功能頁尾的，沒有新寫）。"""
     return (f'<section class="pg-head"><div class="sc-in"><h1>{esc(PRICING_TITLE)}</h1><p>{esc(PRO_PLANS)}</p></div></section>'
-            f'<div class="sc-in pricing"><div class="card pro-box" data-reveal><h3>{esc(PRICING_TITLE)}</h3>{price_row()}'
+            f'<div class="sc-in pricing"><div class="card pro-box" data-reveal><h3>{esc(PRICING_TITLE)}</h3>{price_row() if show_prices else f"<p>{esc(STORE_PRICE_NOTE)}</p>"}'
             f'<h3>免費版</h3><p>{esc(FREE_TIER)}</p>'
             f'<h3>免費版與 Pro 對照</h3>{compare_table(PRO_NAME)}</div></div>')
 
@@ -85,7 +85,7 @@ def store_button() -> str:
     return f'<span class="btn placeholder" aria-disabled="true">{esc(STORE_PLACEHOLDER)}</span>'
 
 
-def download_body(root: str) -> str:
+def download_body(root: str, show_prices: bool = True) -> str:
     return (
         f'<section class="pg-head"><div class="sc-in"><h1>下載 {esc(APP_NAME)}</h1><p>{esc(TAGLINE)}</p></div></section>'
         f'<div class="sc-in"><div class="card dl-card" data-reveal>'
@@ -93,7 +93,7 @@ def download_body(root: str) -> str:
         f'<h2>{esc(APP_NAME)}</h2><div class="sc-actions">{store_button()}</div>'
         f'<div class="dl-meta"><span>支援裝置：{esc(REQUIREMENT)}</span>'
         f'<span>{esc(PRO_PLANS)}</span>'
-        f'<span>{esc(price_line())}</span>'
+        f'<span>{esc(price_line() if show_prices else STORE_PRICE_NOTE)}</span>'
         f'<span><a href="{root}support/">有問題或建議，歡迎聯絡我們。</a>'
         f' <a href="mailto:{CONTACT_EMAIL}">{CONTACT_EMAIL}</a></span>'
         '</div></div></div>'

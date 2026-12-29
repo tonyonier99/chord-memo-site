@@ -1,12 +1,19 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://tonyonier99.github.io/chord-memo-site/</loc></url>
-  <url><loc>https://tonyonier99.github.io/chord-memo-site/features/</loc></url>
-  <url><loc>https://tonyonier99.github.io/chord-memo-site/pricing/</loc></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url><loc>https://tonyonier99.github.io/chord-memo-site/</loc><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://tonyonier99.github.io/chord-memo-site/"/><xhtml:link rel="alternate" hreflang="en" href="https://tonyonier99.github.io/chord-memo-site/en/"/></url>
+  <url><loc>https://tonyonier99.github.io/chord-memo-site/features/</loc><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://tonyonier99.github.io/chord-memo-site/features/"/><xhtml:link rel="alternate" hreflang="en" href="https://tonyonier99.github.io/chord-memo-site/en/features/"/></url>
+  <url><loc>https://tonyonier99.github.io/chord-memo-site/pricing/</loc><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://tonyonier99.github.io/chord-memo-site/pricing/"/><xhtml:link rel="alternate" hreflang="en" href="https://tonyonier99.github.io/chord-memo-site/en/pricing/"/></url>
   <url><loc>https://tonyonier99.github.io/chord-memo-site/templates/</loc></url>
   <url><loc>https://tonyonier99.github.io/chord-memo-site/creator/</loc></url>
-  <url><loc>https://tonyonier99.github.io/chord-memo-site/download/</loc></url>
-  <url><loc>https://tonyonier99.github.io/chord-memo-site/privacy/</loc></url>
-  <url><loc>https://tonyonier99.github.io/chord-memo-site/terms/</loc></url>
-  <url><loc>https://tonyonier99.github.io/chord-memo-site/support/</loc></url>
+  <url><loc>https://tonyonier99.github.io/chord-memo-site/download/</loc><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://tonyonier99.github.io/chord-memo-site/download/"/><xhtml:link rel="alternate" hreflang="en" href="https://tonyonier99.github.io/chord-memo-site/en/download/"/></url>
+  <url><loc>https://tonyonier99.github.io/chord-memo-site/privacy/</loc><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://tonyonier99.github.io/chord-memo-site/privacy/"/><xhtml:link rel="alternate" hreflang="en" href="https://tonyonier99.github.io/chord-memo-site/en/privacy/"/></url>
+  <url><loc>https://tonyonier99.github.io/chord-memo-site/terms/</loc><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://tonyonier99.github.io/chord-memo-site/terms/"/><xhtml:link rel="alternate" hreflang="en" href="https://tonyonier99.github.io/chord-memo-site/en/terms/"/></url>
+  <url><loc>https://tonyonier99.github.io/chord-memo-site/support/</loc><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://tonyonier99.github.io/chord-memo-site/support/"/><xhtml:link rel="alternate" hreflang="en" href="https://tonyonier99.github.io/chord-memo-site/en/support/"/></url>
+  <url><loc>https://tonyonier99.github.io/chord-memo-site/en/</loc><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://tonyonier99.github.io/chord-memo-site/"/><xhtml:link rel="alternate" hreflang="en" href="https://tonyonier99.github.io/chord-memo-site/en/"/></url>
+  <url><loc>https://tonyonier99.github.io/chord-memo-site/en/features/</loc><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://tonyonier99.github.io/chord-memo-site/features/"/><xhtml:link rel="alternate" hreflang="en" href="https://tonyonier99.github.io/chord-memo-site/en/features/"/></url>
+  <url><loc>https://tonyonier99.github.io/chord-memo-site/en/pricing/</loc><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://tonyonier99.github.io/chord-memo-site/pricing/"/><xhtml:link rel="alternate" hreflang="en" href="https://tonyonier99.github.io/chord-memo-site/en/pricing/"/></url>
+  <url><loc>https://tonyonier99.github.io/chord-memo-site/en/download/</loc><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://tonyonier99.github.io/chord-memo-site/download/"/><xhtml:link rel="alternate" hreflang="en" href="https://tonyonier99.github.io/chord-memo-site/en/download/"/></url>
+  <url><loc>https://tonyonier99.github.io/chord-memo-site/en/privacy/</loc><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://tonyonier99.github.io/chord-memo-site/privacy/"/><xhtml:link rel="alternate" hreflang="en" href="https://tonyonier99.github.io/chord-memo-site/en/privacy/"/></url>
+  <url><loc>https://tonyonier99.github.io/chord-memo-site/en/terms/</loc><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://tonyonier99.github.io/chord-memo-site/terms/"/><xhtml:link rel="alternate" hreflang="en" href="https://tonyonier99.github.io/chord-memo-site/en/terms/"/></url>
+  <url><loc>https://tonyonier99.github.io/chord-memo-site/en/support/</loc><xhtml:link rel="alternate" hreflang="zh-Hant" href="https://tonyonier99.github.io/chord-memo-site/support/"/><xhtml:link rel="alternate" hreflang="en" href="https://tonyonier99.github.io/chord-memo-site/en/support/"/></url>
 </urlset>

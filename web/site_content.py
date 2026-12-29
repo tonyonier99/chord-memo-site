@@ -19,9 +19,9 @@ TAGLINE = "寫歌用的吉他和弦備忘錄"
 HERO_EYEBROW = "寫歌的人，口袋裡的錄音室"  # 站長 11-12 改寫（首屏小標；TAGLINE 仍給網頁描述用）
 INTRO = "用各種方式保存你的靈感，記下專屬這首歌的獨特和弦。"  # 站長 11-13 給的方向（上一版太長）
 
-# App Store 連結：App 原始碼、文件與官網都找不到 → 留空，頁面顯示占位字
-APP_STORE_URL = os.environ.get("CHORD_APP_STORE_URL", "")
-# 站長 2026-11-11：App 還沒上架，下載鈕先寫這句（上架後設環境變數 CHORD_APP_STORE_URL 就會換成下載鈕）
+# App Store 連結：2026-12-17 上架（1.0）。不帶地區，Apple 會轉到訪客自己的商店。環境變數 CHORD_APP_STORE_URL 可以蓋過去。
+APP_STORE_URL = os.environ.get("CHORD_APP_STORE_URL", "https://apps.apple.com/app/id6827580714")
+# 連結是空字串時下載鈕顯示這句（上架前用的）
 STORE_PLACEHOLDER = "即將在 App Store 推出"
 
 # support.md、privacy.md、terms.md 的聯絡信箱
@@ -92,6 +92,7 @@ EXTRAS = [
 # Pro：方案說明；terms.md 付費方案
 # 方案名稱與價格：DemoPro.storekit displayName／displayPrice（= docs/60 第零節 2026-12-14 改價，站長本人定）；
 # 第三欄是付費牆方案列下方那行（PlanSavings.swift yearlyNote／lifetimeNote）
+STORE_PRICE_NOTE = "價格以 App Store 顯示的當地幣別為準。"  # 英文版用：各地幣別與金額不同，不寫台幣
 PRO_PRICES = [("和弦備忘錄 Pro 月訂", "NT$150", ""), ("和弦備忘錄 Pro 年訂", "NT$1,290", "比月訂省 3 個月"),
               ("和弦備忘錄 Pro 永久版", "NT$2,490", "不到兩年的月費")]
 PRO_PLANS = "和弦備忘錄 Pro 提供月訂閱、年訂閱與一次買斷三種方案。"  # terms.md；站長 11-13 拿掉「解鎖的功能相同」

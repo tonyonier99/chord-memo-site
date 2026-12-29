@@ -10,7 +10,9 @@ from html import escape
 from site_apple_style import APPLE_CSS
 from site_audio_js import AUDIO_JS, SOUND_CSS, sound_toggle
 from site_content import APP_NAME, SITE_URL, TAGLINE
+from site_en_text import EN_APP_NAME, EN_CHROME, EN_SOUND_JS, EN_SOUND_TOGGLE, EN_TAGLINE
 from site_favicon import FAVICON_SIZES, favicon_name
+from site_i18n import EN, EN_DIR, SWITCH_CSS, ZH_HTML_LANG, hreflang_links, is_paired, replace_exact, switch_link
 
 THEME_CSS = """
 :root { color-scheme:light;  /* 站長 2026-11-12：網站一律淺色（像 Apple 官網），示範手機照 App 跟系統 */
@@ -72,21 +74,32 @@ NAV_ITEMS = [("features", "功能", "features/"), ("pricing", "價格", "pricing
 FOOT_ITEMS = [("隱私政策", "privacy/"), ("使用條款", "terms/"), ("支援", "support/")]
 
 
-def header_html(root: str, section: str) -> str:
+def header_html(root: str, section: str, lang: str = "", path: str | None = None) -> str:
+    """root：回到站根（素材用）；英文頁的站內連結再加 en/。path 有對應語言版時放語言切換。"""
+    en = lang == EN
+    base = root + EN_DIR if en else root
+    items = EN_CHROME["nav"] if en else NAV_ITEMS
     links = "".join(
-        f'<a href="{root}{href}" class="{"on" if key == section else ""}">{label}</a>' for key, label, href in NAV_ITEMS
+        f'<a href="{base}{href}" class="{"on" if key == section else ""}">{label}</a>' for key, label, href in items
     )
     cta_on = ' aria-current="page"' if section == "download" else ""  # 選單不再另放「下載」，跟右上按鈕重複
-    return (f'<header class="site"><div class="wrap"><a class="logo" href="{root}">'
-            f'<img src="{root}assets/app-icon.png" alt="" width="32" height="32">{esc(APP_NAME)}</a>'
-            f'<nav class="site-nav" aria-label="主選單">{links}</nav>{sound_toggle()}'
-            f'<a class="nav-cta" href="{root}download/"{cta_on}>下載 App</a></div></header>')
+    switch = switch_link(root, path, lang) if is_paired(path) else ""
+    toggle = replace_exact(sound_toggle(), EN_SOUND_TOGGLE, "頁首喇叭開關") if en else sound_toggle()
+    name, menu, cta = (EN_APP_NAME, EN_CHROME["menu"], EN_CHROME["cta"]) if en else (APP_NAME, "主選單", "下載 App")
+    return (f'<header class="site"><div class="wrap"><a class="logo" href="{base}">'
+            f'<img src="{root}assets/app-icon.png" alt="" width="32" height="32">{esc(name)}</a>'
+            f'<nav class="site-nav" aria-label="{menu}">{links}</nav>{switch}{toggle}'
+            f'<a class="nav-cta" href="{base}download/"{cta_on}>{cta}</a></div></header>')
 
 
-def footer_html(root: str) -> str:
-    links = "".join(f'<a href="{root}{href}">{label}</a>' for label, href in FOOT_ITEMS)
-    return (f'<footer class="site"><div class="wrap"><span class="foot-name">{esc(APP_NAME)}</span>'
-            f'<nav aria-label="頁尾">{links}</nav></div></footer>')
+def footer_html(root: str, lang: str = "") -> str:
+    en = lang == EN
+    base = root + EN_DIR if en else root
+    items = EN_CHROME["foot"] if en else FOOT_ITEMS
+    links = "".join(f'<a href="{base}{href}">{label}</a>' for label, href in items)
+    name, label = (EN_APP_NAME, EN_CHROME["footer"]) if en else (APP_NAME, "頁尾")
+    return (f'<footer class="site"><div class="wrap"><span class="foot-name">{esc(name)}</span>'
+            f'<nav aria-label="{label}">{links}</nav></div></footer>')
 
 
 def icon_links(root: str) -> str:
@@ -100,20 +113,25 @@ def seo_head(path: str | None) -> str:
     """path：這頁在網站根目錄下的路徑（首頁 ""、其他 "features/"）→ canonical；None＝不收錄（404）。"""
     if path is None:
         return '<meta name="robots" content="noindex">'
-    return f'<link rel="canonical" href="{esc(SITE_URL + path)}">'
+    alternates = hreflang_links(SITE_URL, path) if is_paired(path) else ""
+    return f'<link rel="canonical" href="{esc(SITE_URL + path)}">{alternates}'
 
 
 def page(title: str, description: str, body: str, *, root: str, path: str | None, section: str = "",
-         extra_css: str = "", tail: str = "") -> str:
-    """root：從這頁回到網站根目錄的前綴（根目錄 ""、子資料夾 "../"、404 用網站絕對路徑）；path 見 seo_head。"""
-    full_title = APP_NAME if title == APP_NAME else f"{title}｜{APP_NAME}"
+         extra_css: str = "", tail: str = "", lang: str = "") -> str:
+    """root：從這頁回到網站根目錄的前綴（根目錄 ""、子資料夾 "../"、404 用網站絕對路徑）；path 見 seo_head。
+    lang＝EN 時是英文頁（path 以 en/ 開頭），頁首頁尾與喇叭開關換英文。"""
+    en = lang == EN
+    name = EN_APP_NAME if en else APP_NAME
+    full_title = name if title == name else f"{title} | {name}" if en else f"{title}｜{name}"
+    audio = replace_exact(AUDIO_JS, EN_SOUND_JS, "喇叭開關程式") if en else AUDIO_JS
     return (
-        '<!doctype html>\n<html lang="zh-Hant"><head><meta charset="utf-8">'
+        f'<!doctype html>\n<html lang="{"en" if en else ZH_HTML_LANG}"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f'<title>{esc(full_title)}</title><meta name="description" content="{esc(description or TAGLINE)}">'
+        f'<title>{esc(full_title)}</title><meta name="description" content="{esc(description or (EN_TAGLINE if en else TAGLINE))}">'
         f'{seo_head(path)}<meta name="color-scheme" content="light">'
         "<script>document.documentElement.classList.add('js')</script>"
         f'{icon_links(root)}'
-        f'<style>{THEME_CSS}{SOUND_CSS}{extra_css}{APPLE_CSS}</style></head>\n<body>\n'
-        f'{header_html(root, section)}<main>{body}</main>{footer_html(root)}{AUDIO_JS}{tail}\n</body></html>\n'
+        f'<style>{THEME_CSS}{SWITCH_CSS if is_paired(path) else ""}{SOUND_CSS}{extra_css}{APPLE_CSS}</style></head>\n<body>\n'
+        f'{header_html(root, section, lang, path)}<main>{body}</main>{footer_html(root, lang)}{audio}{tail}\n</body></html>\n'
     )
