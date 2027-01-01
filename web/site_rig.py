@@ -2,7 +2,7 @@
 
 - 排法照 RigPage 的 stacked：音色膠囊 → 整排器材 → 一次一顆大器材（左右滑） → 換型號 → 播放列與原音。
 - 型號、旋鈕預設、顏色、現成音色：rig.json，由 App 的 RigCatalog／RigLooks／RigTones 匯出（web版/rig-engine/catalog）。
-- 聲音：App 的效果器核心編成 wasm，在瀏覽器裡當場算（assets/rig/，web版/rig-engine/build.py）；每個音色一段自己編的短曲（rig_loops.json），左聲道是還沒進效果器的琴、右聲道是其他樂器。
+- 聲音：App 的效果器核心編成 wasm，在瀏覽器裡當場算（assets/rig/，web版/rig-engine/build.py）；每個音色一段樂器獨奏（rig_loops.json），檔案是還沒進效果器的琴，單聲道；素材出處見 credits()。
 - 三種樂器各自的器材與彈法（2027-01-01 使用者：「不同樂器的效果器要聽到不一樣的吧，你應該分三個樂器去設計，彈奏方式也要變化」）；切換鈕照 App 音色清單上面那一排。
 - 沒有放：監聽、錄音延遲（網頁上用不到）。
 """
@@ -40,6 +40,17 @@ def card() -> str:
             f'<div class="rp-dock"><button type="button" class="ap-go" data-rp-go aria-label="播放" aria-pressed="false"><span class="p">{icon("play.fill")}</span><span class="s">{icon("stop.fill")}</span></button>'
             '<span class="rp-t">0:00</span><input type="range" min="0" max="1000" value="0" aria-label="播放位置"><span class="rp-d"></span>'
             f'<button type="button" class="rp-raw" aria-pressed="false">{icon("circle.lefthalf.filled")}{esc("原音")}</button></div></div>')
+
+
+# 素材出處：CC BY 4.0 要標名稱、作者、授權、有沒有改過；貝斯是 CC0，一起寫清楚
+SOURCES = (("EGFxSet", "https://zenodo.org/records/7044411"), ("GuitarSet", "https://zenodo.org/records/3371780"),
+           ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/"), ("Growlybass", "https://github.com/sfzinstruments/karoryfer.growlybass"))
+
+
+def credits() -> str:
+    eg, gs, by, gb = (f'<a href="{u}" rel="noopener">{n}</a>' for n, u in SOURCES)
+    return (f'<p class="rp-src"><span>試聽的琴聲</span> {eg}<span>（電吉他，Hegel Pedroza 等）</span>{gs}<span>（木吉他，Qingyang Xi 等）</span>{by}<span>，剪接並加上效果</span>'
+            f'<br>{gb}<span>（貝斯，Karoryfer，CC0）</span></p>')
 
 
 CSS = (HERE / "site_rig.css").read_text(encoding="utf-8")

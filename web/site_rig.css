@@ -25,3 +25,4 @@
 @media (min-width:900px) { .rp-stage { height:366px; } .rp-chain > div { justify-content:center; gap:20px; } }
 @media (max-width:420px) { .rp-dock { gap:9px; } .rp-d { display:none; } }
 @media (max-width:340px) { .rp-ins.ar-seg button { font-size:.8rem; padding:0 4px; } }
+.rp-src { max-width:min(1120px, 92vw); margin:1.6rem auto 0; text-align:center; color:var(--sub); font-size:.78rem; line-height:1.7; } .rp-src a { color:inherit; text-decoration:underline; text-underline-offset:2px; }

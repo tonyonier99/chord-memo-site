@@ -122,7 +122,7 @@
   });
 
   // ---- 聲音：App 的效果器核心（assets/rig/），在瀏覽器裡當場算
-  var on = false, want = 0, node = null, src = null, band = null, out = null, began = 0, raf = 0, ready = null, queued = 0, seek = 0, held = false;
+  var on = false, want = 0, node = null, src = null, out = null, began = 0, raf = 0, ready = null, queued = 0, seek = 0, held = false;
   function seconds(k) { return 60 / piece().bpm * D.notes[Math.round(k * (D.notes.length - 1))][1]; }
   function params() {
     var d = st.units.delay, m = d && model('delay'), t = d ? seconds(d.knobs[0]) : 0, two = m ? m.k.map(function (k) { return k[2]; }).lastIndexOf('note') : 0;
@@ -147,10 +147,10 @@
   function play() {
     if (!on) { O.hushOthers(); O.take(stop); } on = true; O.goState(go, true); var mine = ++want, song = piece(), all = length();
     Promise.all([engine(), S.load('assets/rig/' + instrument(st).tones[st.tone].id + '.m4a')]).then(function (got) {
-      if (mine !== want) return; if (!S.live()) { stop(); return; } quiet(); var c = S.context(), split = c.createChannelSplitter(2);
+      if (mine !== want) return; if (!S.live()) { stop(); return; } quiet(); var c = S.context();
       node = new AudioWorkletNode(c, 'cm-rig', { numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [2], processorOptions: { bytes: got[0].slice(0), heap: D.heap, params: params() } });
-      src = c.createBufferSource(); src.buffer = got[1]; src.loop = true; src.loopStart = PAD; src.loopEnd = PAD + all; out = S.gain(0); band = S.gain(song.band * song.gain); var wet = S.gain(song.gain);
-      src.connect(split); split.connect(node, 0); split.connect(band, 1); var safe = limiter(c); node.connect(wet); wet.connect(safe.in); band.connect(safe.in); safe.out.connect(out); src.start(c.currentTime + 0.03, PAD + seek); began = c.currentTime + 0.03 - seek; out.gain.setTargetAtTime(VOLUME, c.currentTime + 0.03, 0.02); clock();
+      src = c.createBufferSource(); src.buffer = got[1]; src.loop = true; src.loopStart = PAD; src.loopEnd = PAD + all; out = S.gain(0); var wet = S.gain(song.gain), safe = limiter(c);
+      src.connect(node); node.connect(wet); wet.connect(safe.in); safe.out.connect(out); src.start(c.currentTime + 0.03, PAD + seek); began = c.currentTime + 0.03 - seek; out.gain.setTargetAtTime(VOLUME, c.currentTime + 0.03, 0.02); clock();
     }).catch(function () { if (mine !== want) return; stop(); tone.querySelector('b').textContent = '這個瀏覽器還不能試聽'; });
   }
   go.addEventListener('click', function () { if (on) stop(); else play(); });

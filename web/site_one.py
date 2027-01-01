@@ -132,7 +132,7 @@ def body(templates: bool = True, show_prices: bool = True) -> str:
     band = parts.template_band().replace("沒想法？先看看", '沒想法？<br class="br-m">先看看') if templates else ""
     middle = upcoming.backing(section) + ideas(flip=False) + chords(flip=True) + upcoming.play_along(playbar, section)
     return ('<div class="studio one">' + hero() + stack() + middle + record() + mix() + rig() + tools()
-            + band + parts.pro(show_prices) + parts.faq() + end + "</div>")
+            + band + parts.pro(show_prices) + parts.faq() + end + site_rig.credits() + "</div>")
 
 
 CSS = parts.CSS + (HERE / "site_one.css").read_text(encoding="utf-8") + site_rig.CSS + arrange.CSS + upcoming.CSS
