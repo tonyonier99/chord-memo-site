@@ -9,7 +9,7 @@ from html import escape
 
 from site_apple_style import APPLE_CSS
 from site_audio_js import AUDIO_JS, SOUND_CSS, sound_toggle
-from site_content import APP_NAME, SITE_URL, TAGLINE
+from site_content import APP_NAME, APP_STORE_URL, SITE_URL, TAGLINE
 from site_en_text import EN_APP_NAME, EN_CHROME, EN_SOUND_JS, EN_SOUND_TOGGLE, EN_TAGLINE
 from site_favicon import FAVICON_SIZES, favicon_name
 from site_i18n import EN, EN_DIR, SWITCH_CSS, ZH_HTML_LANG, hreflang_links, is_paired, replace_exact, switch_link
@@ -86,10 +86,11 @@ def header_html(root: str, section: str, lang: str = "", path: str | None = None
     switch = switch_link(root, path, lang) if is_paired(path) else ""
     toggle = replace_exact(sound_toggle(), EN_SOUND_TOGGLE, "頁首喇叭開關") if en else sound_toggle()
     name, menu, cta = (EN_APP_NAME, EN_CHROME["menu"], EN_CHROME["cta"]) if en else (APP_NAME, "主選單", "下載 App")
+    download = APP_STORE_URL if section == "home" else f"{base}download/"  # 首頁已經看過介紹，直接去商店
     return (f'<header class="site"><div class="wrap"><a class="logo" href="{base}">'
             f'<img src="{root}assets/app-icon.png" alt="" width="32" height="32">{esc(name)}</a>'
             f'<nav class="site-nav" aria-label="{menu}">{links}</nav>{switch}{toggle}'
-            f'<a class="nav-cta" href="{base}download/"{cta_on}>{cta}</a></div></header>')
+            f'<a class="nav-cta" href="{download}"{cta_on}>{cta}</a></div></header>')
 
 
 def footer_html(root: str, lang: str = "") -> str:

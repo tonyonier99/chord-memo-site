@@ -8,7 +8,8 @@
 - site_content.py  文案與素材清單（每段註明出處）
 - site_theme.py    色彩 token、頁首頁尾、page()
 - site_motion.py   捲動淡入
-- site_home.py     首頁（照寫歌順序、深色工作室；樣式與首屏和弦在 site_home_style.py）
+- site_one.py/.css/.js 首頁（2026-12-31 改版：一邊文字、一邊可以操作的卡片，左右交替）；下半段在 site_home_parts.py
+- site_next.py/.css/.js 伴奏、彈唱兩段
 - site_showcase.py 首頁沿用的樣式與收尾區塊
 - site_bands.py    示範手機共用的樣式與互動程式
 - site_app_*.py    網頁重畫的 App 畫面：資料（data）、樣式（css）、畫面（screens、tools）、互動（js、js_chart、js_tools、js_run）
@@ -41,7 +42,7 @@ from site_content import APP_ICON, APP_NAME, CHORD_APP_DIR, INTRO, PRO_NAME, PRO
 from site_legal import LEGAL_CSS, legal_body, read_markdown
 from site_motion import MOTION_CSS, MOTION_JS
 from site_pages import PAGES_CSS, PRICING_PATH, PRICING_TITLE, download_body, features_body, not_found_body, pricing_body
-from site_home import home_body
+import site_one
 from site_home_pro import HOME_PRO_CSS
 from site_home_steps import STEPS_CSS
 from site_home_steps_js import STEPS_JS
@@ -68,8 +69,9 @@ def write(rel: str, html: str) -> Path:
 
 
 def build_home() -> Path:
-    html = page(APP_NAME, INTRO, home_body(), root="", path="", section="home", extra_css=COMMON_CSS + BANDS_CSS + HOME_CSS + WELCOME_CSS + TOOL_CARDS_CSS + STEPS_CSS + HOME_PRO_CSS,
-                tail=MOTION_JS + app_scripts("") + HOME_JS + TOOL_CARDS_JS + STEPS_JS)
+    css = COMMON_CSS + BANDS_CSS + HOME_CSS + WELCOME_CSS + TOOL_CARDS_CSS + STEPS_CSS + HOME_PRO_CSS + site_one.CSS
+    html = page(APP_NAME, INTRO, site_one.body(), root="", path="", section="home", extra_css=css,
+                tail=MOTION_JS + app_scripts("") + HOME_JS + TOOL_CARDS_JS + STEPS_JS + site_one.JS)
     return write("index.html", html)
 
 
@@ -126,6 +128,7 @@ def copy_assets() -> list[Path]:
                (WEB / "assets" / "icons" / "LICENSE", OUT / "assets" / "icons" / "LICENSE")]  # Phosphor Icons MIT 授權（圖示已內嵌）
     store = sorted((WEB / "assets" / "templates").glob("*.*"))  # 範本庫：站長範本的封面與試聽（site_store_data.py）
     targets += [(f, OUT / "assets" / "templates" / f.name) for f in store]
+    targets += [(f, OUT / f.relative_to(WEB)) for f in sorted((WEB / "assets" / "home").rglob("*.*"))]  # 首頁的踏板、音箱、分軌、照片
     verify = sorted((WEB / "assets" / "verify").glob("*.html"))  # Google Search Console 驗證檔：放網站根、不可移除
     targets += [(f, OUT / f.name) for f in verify]
     targets += [(src, OUT / "assets" / "audio" / rel) for src, rel in audio_files()]  # 示範歌 there's nothing…（site_song.py）

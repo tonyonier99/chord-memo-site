@@ -70,7 +70,7 @@ CMApp.ctl.record = function (pane, ph, song) {
   var cdMenu = A.$(pane, '[data-menu="countdown"]'), cdLabel = A.$(pane, '[data-count-label]'), countdown = 0;
   var status = A.$(pane, '.rec-status'), clock = A.$(pane, '.rec-time'), cap = A.$(pane, '.rec-cap');
   var list = A.$(pane, '[data-takes]'), head = A.$(pane, '[data-takes-head]'), empty = A.$(pane, '[data-fav-empty]');
-  var segs = A.$$(pane, '[data-fav]'), takes, favOnly, start = 0, timer = null, metOn = false, fresh = -1;
+  var segs = A.$$(pane, '[data-fav]'), takes = [], favOnly = false, start = 0, timer = null, metOn = false, fresh = -1;
   var S = window.CMAudio, clickT = null, takeSrc = null, playing = false, playAt = 0, playT = null;
   function stamp(d) { return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + ('0' + d.getHours()).slice(-2) + ':' + ('0' + d.getMinutes()).slice(-2); }
   function render() {

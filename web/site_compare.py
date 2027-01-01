@@ -16,6 +16,7 @@
   循環播放一段改成免費（使用者 12-06 裁決）；範例歌改過就算進 6 首（同日裁決）。
 不列：版本上限／收藏版本（付費牆文案還在，但程式沒有任何地方會叫出來）、回到起點／版本比較／標籤（10-10 裁決撤下）。
 """
+import site_next
 from site_theme import esc
 
 NO = "—"
@@ -51,6 +52,6 @@ COMPARE_CSS = """
 
 def compare_table(pro_name: str) -> str:
     rows = "".join(f"<tr><th scope=\"row\">{esc(item)}</th><td>{esc(free)}</td><td>{esc(pro)}</td></tr>"
-                   for item, free, pro in COMPARE)
+                   for item, free, pro in site_next.rows(COMPARE))
     return (f'<table class="cmp"><thead><tr><th scope="col">功能</th><th scope="col">免費版</th>'
             f'<th scope="col">{esc(pro_name)}</th></tr></thead><tbody>{rows}</tbody></table>')

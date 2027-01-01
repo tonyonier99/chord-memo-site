@@ -68,7 +68,7 @@ def pro_link_band(root: str) -> str:
 
 def features_body(root: str) -> str:
     """站長 2026-11-12：功能頁改成完整功能清單、不放手機（site_features.py）。"""
-    return feature_list(pro_link_band(root), f'<a href="{root}{PRICING_PATH}">{esc(PRICING_TITLE)}</a>')
+    return feature_list(pro_link_band(root), f'<a href="{root}{PRICING_PATH}">{esc(PRICING_TITLE)}</a>', root)
 
 
 def pricing_body(root: str, show_prices: bool = True) -> str:
