@@ -69,7 +69,7 @@ def lanes() -> list[tuple[str, str, list[int]]]:
 
 def stack() -> str:
     return section("stack", "多軌疊錄<br>一層一層編出來", "先錄好一軌，貝斯和鼓再慢慢疊上去。", arrange.stack(lanes(), LOOP, BARS),
-                   extra='<p class="oc-fine">示範歌是在電腦上完成的，拆成四軌給你試聽。</p>')
+                   extra='<p class="oc-fine">示範歌是在電腦上完成的，拆成四軌給你試聽。<br class="br-d">按 S 只聽那一軌。</p>')
 
 
 def ideas(flip: bool = True) -> str:

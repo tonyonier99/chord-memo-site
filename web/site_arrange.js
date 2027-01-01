@@ -52,18 +52,10 @@
     go.addEventListener('click', function () { if (nodes || waiting) stop(); else start(); });
     $('[data-ar-zero]').addEventListener('click', function () { seek(0); });
     $$('.ar-r .ar-w, .ar-l[data-lane] .ar-w').forEach(function (w) { w.addEventListener('click', function (e) { var r = w.getBoundingClientRect(); seek((e.clientX - r.left) / r.width * LOOP); }); });
-    $$('[data-mute], [data-solo]').forEach(function (b) { b.addEventListener('click', function () { press(b, !pressed(b)); apply(); }); });
+    $$('[data-mute], [data-solo]').forEach(function (b) { b.addEventListener('click', function () { press(b, !pressed(b)); if (pressed(b) && 'solo' in b.dataset) start(); apply(); }); });
     [mixOn, masterOn].forEach(function (b) { if (b) b.addEventListener('click', function () { press(b, !pressed(b)); start(); apply(); }); });
     function enter(l, show) { l.hidden = !show; l.classList.toggle('in', show && !O.calm); draw(); apply(); }
 
-    // 疊錄：加一軌，復原、重做
-    var add = $('[data-ar-add]'), undo = $('[data-ar-undo]'), redo = $('[data-ar-redo]'), count = $('.ar-add b'), top = 1;
-    function shown() { return lanes.filter(function (l) { return !l.hidden; }).length; }
-    function tracks() { var n = shown(); count.textContent = n; add.disabled = n >= lanes.length; undo.disabled = n <= 1; redo.disabled = n >= top; }
-    if (add) {
-      add.addEventListener('click', function () { var l = lanes[shown()]; if (!l) return; enter(l, true); top = shown(); tracks(); start(); });
-      undo.addEventListener('click', function () { enter(lanes[shown() - 1], false); tracks(); }); redo.addEventListener('click', function () { enter(lanes[shown()], true); tracks(); });
-    }
     // 伴奏：加入、換樣式、音量
     var band = $('[data-ar-band]');
     function join() { if (!lanes[1].hidden) return; band.hidden = true; enter(lanes[1], true); }

@@ -124,8 +124,9 @@ _HOME = {
     # 疊錄
     "多軌疊錄": "Multitrack Overdubs,", "一層一層編出來": "Built Up Layer by Layer",
     "先錄好一軌，貝斯和鼓再慢慢疊上去。": "Record one track first, then add bass and drums when you’re ready.",
-    "加一軌": "Add Track", "/6 軌": "/6 tracks", "總軌": "Master", "輸出": "Output", "混音": "Mix", "母帶": "Mastering", "回到開頭": "Go to Beginning", "復原": "Undo", "重做": "Redo",  # App
+    "總軌": "Master", "輸出": "Output", "混音": "Mix", "母帶": "Mastering", "回到開頭": "Go to Beginning",  # App
     "示範歌是在電腦上完成的，拆成四軌給你試聽。": "The demo song was produced on a computer and split into four tracks for you to try.",
+    "按 S 只聽那一軌。": "Press S to hear one track on its own.",
     "吉他": "Guitar", "貝斯": "Bass", "鼓": "Drums", "其他": "Other",  # App
     "電吉他": "Electric Guitar", "木吉他": "Acoustic Guitar", "樂器": "Instrument",  # App
     "試聽的琴聲": "Guitar and bass recordings:", "（電吉他，Hegel Pedroza 等）": " (electric, Hegel Pedroza et al.) ", "（木吉他，Qingyang Xi 等）": " (acoustic, Qingyang Xi et al.) ",  # 網站：素材出處

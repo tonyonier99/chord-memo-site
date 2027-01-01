@@ -1,7 +1,8 @@
 """首頁疊錄、伴奏、混音三張卡：照 App 編曲頁的排法重畫（2027-01-01 使用者：「官網的效果器跟其他功能也太難用，你看一下 app 裡面」）。
 
-- 排法照編曲頁：回開頭、播放、時間 → 一張白卡：小節尺、一軌一列（名稱、喇叭、S、波形）、加入伴奏、總軌（混音、母帶、輸出電平） → 加一軌。
-- 放著沒畫的：錄音、FX、⋯、放大縮小（網頁上按了沒有東西可以開，不放假按鈕）。
+- 排法照編曲頁：回開頭、播放、時間 → 一張白卡：小節尺、一軌一列（名稱、喇叭、S、波形）、加入伴奏、總軌（混音、母帶、輸出電平）。
+- 疊錄那張一打開四軌都在，自己按 S 聽（2027-01-02 使用者：「這裡應該要一開始就全都有 然後給他們自己 s 就好」）。
+- 放著沒畫的：錄音、FX、⋯、放大縮小、加一軌、復原（網頁上按了沒有東西可以開，不放假按鈕）。
 - 混音、母帶是示意：把四軌音量調好、整體壓過再放大，不是 App 的處理。
 """
 import json
@@ -11,7 +12,6 @@ from site_icons import icon
 from site_theme import esc
 
 HERE = Path(__file__).resolve().parent
-TRACKS = 6   # App 的軌數上限
 
 
 def _transport() -> str:
@@ -20,11 +20,9 @@ def _transport() -> str:
             '<span class="ar-t"><b>0:00</b> / <span></span></span><p class="ar-note" aria-live="polite"></p></div>')
 
 
-def _ruler(bars: int, undo: bool) -> str:
-    left = (f'<button type="button" data-ar-undo aria-label="復原" disabled>{icon("arrow.uturn.backward")}</button>'
-            f'<button type="button" data-ar-redo aria-label="重做" disabled>{icon("arrow.uturn.forward")}</button>') if undo else ""
+def _ruler(bars: int) -> str:
     ticks = "".join(f'<i style="left:{i / bars * 100:.3f}%">{i + 1}</i>' for i in range(bars))
-    return f'<div class="ar-r"><div class="ar-h">{left}</div><div class="ar-w">{ticks}</div></div>'
+    return f'<div class="ar-r"><div class="ar-h"></div><div class="ar-w">{ticks}</div></div>'
 
 
 def _lane(name: str, peaks: list[int] | None, key: str, hidden: bool = False) -> str:
@@ -40,18 +38,12 @@ def _master() -> str:
             '<div class="ar-w"><i class="ar-v"><u></u></i><i class="ar-v"><u></u></i><small>輸出</small></div></div>')
 
 
-def _add(count: int) -> str:
-    return f'<div class="ar-add"><button type="button" data-ar-add>{icon("plus.circle.fill")}加一軌</button><span><b>{count}</b>/{TRACKS} 軌</span></div>'
-
-
-def _card(kind: str, loop: float, rows: str, bars: int, undo: bool = False, foot: str = "", after: str = "", extra: str = "") -> str:
-    return (f'<div class="ar" data-ar="{kind}" data-loop="{loop}"{extra}>{_transport()}<div class="ar-c"><div class="ar-z">{_ruler(bars, undo)}{rows}<div class="ar-p" aria-hidden="true"></div></div>{foot}</div>{after}</div>')
+def _card(kind: str, loop: float, rows: str, bars: int, foot: str = "", after: str = "", extra: str = "") -> str:
+    return (f'<div class="ar" data-ar="{kind}" data-loop="{loop}"{extra}>{_transport()}<div class="ar-c"><div class="ar-z">{_ruler(bars)}{rows}<div class="ar-p" aria-hidden="true"></div></div>{foot}</div>{after}</div>')
 
 
 def stack(lanes: list[tuple[str, str, list[int]]], loop: float, bars: int) -> str:
-    """一開始只有第一軌；按「加一軌」把後面的一軌一軌疊上去。"""
-    rows = "".join(_lane(n, p, k, hidden=i > 0) for i, (k, n, p) in enumerate(lanes))
-    return _card("stack", loop, rows, bars, undo=True, after=_add(1))
+    return _card("stack", loop, "".join(_lane(n, p, k) for k, n, p in lanes), bars)
 
 
 def mix(lanes: list[tuple[str, str, list[int]]], loop: float, bars: int) -> str:
