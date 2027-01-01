@@ -9,7 +9,7 @@
 - site_theme.py    色彩 token、頁首頁尾、page()
 - site_motion.py   捲動淡入
 - site_one.py/.css/.js 首頁（2026-12-31 改版：一邊文字、一邊可以操作的卡片，左右交替）；下半段在 site_home_parts.py
-- site_next.py/.css/.js 伴奏、彈唱兩段
+- site_arrange.py/.css/.js 疊錄、伴奏、混音三張卡（照 App 編曲頁）；site_rig.py/.css/.js 效果器卡（照 App 效果器頁）；site_next.py/.css/.js 伴奏、彈唱兩段
 - site_showcase.py 首頁沿用的樣式與收尾區塊
 - site_bands.py    示範手機共用的樣式與互動程式
 - site_app_*.py    網頁重畫的 App 畫面：資料（data）、樣式（css）、畫面（screens、tools）、互動（js、js_chart、js_tools、js_run）
@@ -43,6 +43,7 @@ from site_legal import LEGAL_CSS, legal_body, read_markdown
 from site_motion import MOTION_CSS, MOTION_JS
 from site_pages import PAGES_CSS, PRICING_PATH, PRICING_TITLE, download_body, features_body, not_found_body, pricing_body
 import site_one
+import site_rig
 from site_home_pro import HOME_PRO_CSS
 from site_home_steps import STEPS_CSS
 from site_home_steps_js import STEPS_JS
@@ -128,7 +129,8 @@ def copy_assets() -> list[Path]:
                (WEB / "assets" / "icons" / "LICENSE", OUT / "assets" / "icons" / "LICENSE")]  # Phosphor Icons MIT 授權（圖示已內嵌）
     store = sorted((WEB / "assets" / "templates").glob("*.*"))  # 範本庫：站長範本的封面與試聽（site_store_data.py）
     targets += [(f, OUT / "assets" / "templates" / f.name) for f in store]
-    targets += [(f, OUT / f.relative_to(WEB)) for f in sorted((WEB / "assets" / "home").rglob("*.*"))]  # 首頁的踏板、音箱、分軌、照片
+    targets += [(f, OUT / f.relative_to(WEB)) for f in sorted((WEB / "assets" / "home").rglob("*.*"))]  # 首頁的分軌、照片、功能頁的兩張器材圖
+    targets += [(WEB / "assets" / "rig" / n, OUT / "assets" / "rig" / n) for n in site_rig.FILES]  # 效果器：引擎與試彈的底檔
     verify = sorted((WEB / "assets" / "verify").glob("*.html"))  # Google Search Console 驗證檔：放網站根、不可移除
     targets += [(f, OUT / f.name) for f in verify]
     targets += [(src, OUT / "assets" / "audio" / rel) for src, rel in audio_files()]  # 示範歌 there's nothing…（site_song.py）

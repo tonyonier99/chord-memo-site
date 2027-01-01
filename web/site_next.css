@@ -1,24 +1,17 @@
-/* 伴奏 */
-.bk-bars { list-style:none; display:grid; grid-template-columns:repeat(8,1fr); gap:4px; margin:1rem 0 0; padding:0 calc(36px + 2rem) 0 calc(4.6rem + 2rem); }
-.bk-bars li { text-align:center; font-weight:700; font-size:.98rem; color:var(--sub); border-radius:9px; padding:.3rem 0; transition:background .15s, color .15s; } .bk-bars li.now { background:var(--accent-soft); color:var(--accent-ink); }
-.bk-gtr { background:#fff; box-shadow:0 1px 2px rgba(0,0,0,.04); cursor:default; } .bk-gtr .ln-i { background:var(--accent-soft); color:var(--accent); } .one .ln.bk-gtr .has { visibility:visible; }
-.one .ln.bk-gtr:hover { box-shadow:0 1px 2px rgba(0,0,0,.04); }
-.bk-lane { position:relative; display:block; height:clamp(34px,4.6vw,46px); } .bk-lane canvas { position:absolute; inset:0; height:100%; opacity:0; } .bk-add { position:absolute; inset:0; display:flex; align-items:center; color:var(--accent-ink); font-weight:600; font-size:1.02rem; }
-.bk-band[aria-pressed="true"] .bk-add { opacity:0; } .bk-band[aria-pressed="true"] canvas { opacity:1; }
-.bk-styles, .pa-speed { display:flex; gap:8px; margin-top:1rem; } .bk-styles button, .pa-speed button { flex:1; min-width:0; min-height:44px; border:0; border-radius:14px; background:#fff; color:var(--ink); font-size:1rem; font-weight:600; cursor:pointer; padding:.5rem .3rem; white-space:nowrap; }
-.bk-styles button[aria-pressed="true"], .pa-speed button[aria-pressed="true"] { background:var(--accent-soft); color:var(--accent-ink); }
-@media (max-width:560px) { .bk-bars { padding:0; gap:3px; } .bk-bars li { font-size:.95rem; } :lang(en) #backing .ln { grid-template-columns:3.9rem 1fr 36px; } }
-/* 彈唱 */
-.pa-body { display:grid; gap:1rem; margin-top:1rem; }
-.pa-sheet { position:relative; height:272px; overflow-y:auto; scrollbar-width:none; overscroll-behavior:auto; background:#fff; border-radius:22px; padding:1.1rem 1.2rem 9rem; outline-offset:3px; } .pa-sheet::-webkit-scrollbar { display:none; }
-.pa-sheet h3 { color:var(--sub); font-size:1rem; font-weight:600; margin-top:1.3rem; } .pa-sheet h3:first-child { margin-top:0; }
-.pa-row { margin-top:.6rem; transition:opacity .3s; } .pa.on .pa-row { opacity:.38; } .pa.on .pa-row.now { opacity:1; }
-.pa-bars { display:grid; grid-template-columns:repeat(4,1fr); } .pa-bars button { border:0; border-left:1.5px solid rgba(60,60,67,.16); background:none; color:var(--ink); text-align:left; font-size:clamp(1.5rem,6.4vw,2rem); font-weight:700; line-height:1.15; padding:.5rem 0 .5rem .6rem; cursor:pointer; border-radius:0; min-width:0; }
-.pa-bars button.now { background:var(--accent-soft); color:var(--accent); border-radius:0 12px 12px 0; } .pa-row p { font-size:1.35rem; font-weight:600; line-height:1.4; margin-top:.3rem; overflow-wrap:anywhere; } .pa-row p:empty { display:none; }
-.pa-hand { display:flex; justify-content:center; align-items:flex-end; gap:2.2rem; } .pa-hand > div { text-align:center; } .pa-hand b { display:block; line-height:1.2; } .pa-hand small { color:var(--sub); font-size:.85rem; }
-.pa-now b { color:var(--accent); font-size:1.9rem; } .pa-now svg { width:118px; } .pa-next b { font-size:1.25rem; } .pa-next svg { width:76px; opacity:.72; } .pa-hand svg { display:block; margin:.2rem auto 0; height:auto; }
+/* 彈唱：照 App 的彈唱頁 */
+.pa-body { display:grid; }
+.pa-sheet { position:relative; height:262px; overflow-y:auto; scrollbar-width:none; overscroll-behavior:auto; padding:0 0 9rem; outline-offset:3px; } .pa-sheet::-webkit-scrollbar { display:none; }
+.pa-sheet h3 { color:var(--sub); font-size:1.1rem; font-weight:500; margin-top:1.3rem; } .pa-sheet h3:first-child { margin-top:0; }
+.pa-row { margin-top:.7rem; transition:opacity .3s; } .pa.on .pa-row { opacity:.4; } .pa.on .pa-row.now { opacity:1; }
+.pa-bars { container-type:inline-size; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); } .pa-bars button { border:0; border-left:1px solid rgba(60,60,67,.28); background:none; color:var(--ink); text-align:left; font-size:min(1.9rem,calc(33cqw/var(--n,2))); white-space:nowrap; font-weight:700; line-height:1.15; padding:.65rem 0 .65rem .55rem; cursor:pointer; border-radius:0; min-width:0; }
+.pa-bars button.now { background:#C5DDF8; color:var(--accent); border-radius:10px; border-left-color:transparent; } .pa-row p { font-size:1.4rem; line-height:1.4; margin-top:.3rem; overflow-wrap:anywhere; } .pa-row p:empty { display:none; }
+.pa-hand { display:flex; justify-content:center; align-items:flex-end; gap:2.6rem; border-top:1px solid var(--line); padding:.9rem 0 .7rem; } .pa-hand > div { text-align:center; } .pa-hand b { display:block; line-height:1.2; } .pa-hand small { color:var(--sub); font-size:.85rem; }
+.pa-now b { color:var(--accent); font-size:1.9rem; } .pa-now svg { width:126px; } .pa-next b { font-size:1.25rem; } .pa-next svg { width:82px; opacity:.72; } .pa-hand svg { display:block; margin:.2rem auto 0; height:auto; }
 .pa-hand line { stroke:#D1D1D6; stroke-width:1.5; } .pa-hand line.nut { stroke:#8E8E93; stroke-width:3.5; } .pa-hand circle.dot { fill:var(--ink); } .pa-hand .top { fill:none; stroke:#8E8E93; stroke-width:2; } .pa-hand text { font-size:13px; fill:#6E6E73; text-anchor:end; }
+.pa .pb { border-top:1px solid var(--line); } .pa-speed { display:flex; background:var(--fill); border-radius:10px; padding:2px; } .pa-speed button { border:0; background:none; border-radius:8px; min-height:38px; min-width:50px; padding:0 6px; font-size:.95rem; font-weight:500; color:var(--ink); cursor:pointer; font-variant-numeric:tabular-nums; } .pa-speed button[aria-pressed="true"] { background:#fff; font-weight:600; box-shadow:0 1px 4px rgba(0,0,0,.14); }
+@media (max-width:560px) { .pa .pb { gap:4px; } .pa .pb p { font-size:.92rem; line-height:1.35; } .pa .pb p span { display:block; } .pa .pb p i { display:none; } .pa-speed button { min-width:44px; padding:0 3px; font-size:.88rem; } }
 @media (min-width:900px) {
-  .pa-body { grid-template-columns:minmax(0,1fr) 150px; } .pa-sheet, .pa-hand { height:306px; } .pa-hand { flex-direction:column; align-items:center; justify-content:space-between; gap:.4rem; background:#fff; border-radius:22px; padding:.9rem .6rem; }
-  .pa-bars button { font-size:1.8rem; } .pa-now svg { width:104px; } .pa-next svg { width:62px; } .pa-next b { font-size:1.1rem; }
+  .pa-body { grid-template-columns:minmax(0,1fr) 168px; column-gap:1.4rem; } .pa-sheet, .pa-hand { height:318px; } .pa-hand { flex-direction:column; align-items:center; justify-content:space-between; gap:.3rem; border-top:0; border-left:1px solid var(--line); padding:0 0 .8rem 1.2rem; }
+  .pa-now svg { width:118px; } .pa-next svg { width:72px; } .pa-next b { font-size:1.15rem; }
 }
+@media (max-width:560px) { :lang(en) .pa .pb p { font-size:.8rem; } }

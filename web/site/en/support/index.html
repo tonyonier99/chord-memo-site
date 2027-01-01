@@ -293,6 +293,7 @@ window.CMAudio = (function () {
     track(src).start(ctx.currentTime + 0.02, Math.max(0, Math.min(offset || 0, buffer.duration))); return src;
   };
   M.gain = function (value) { var g = ctx.createGain(); g.gain.value = value; g.connect(master); return g; };
+  M.context = function () { return ctx; };  // 效果器卡片要自己接一條即時運算的線
   M.url = function (rel) { return (window.CMAudioBase || '') + rel; };
   function paint(btn) { btn.setAttribute('aria-pressed', on ? 'true' : 'false'); btn.setAttribute('aria-label', on ? 'Sound: On' : 'Sound: Off'); }
   M.setOn = function (v) {

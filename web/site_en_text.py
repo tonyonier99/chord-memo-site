@@ -39,27 +39,21 @@ EN_APP_JS = [
     ("'點麥克風開始錄'", "'Tap the mic to start'"), ("status.textContent = '錄音中…自彈自唱或哼旋律'", "status.textContent = 'Recording… play, sing, or hum'"),
     ("'音檔載入失敗，請重新整理'", "'Couldn’t load the audio. Please refresh.'"),
 ]
-# 首頁每張卡（site_one.js）
+# 首頁每張卡（site_one.js、site_arrange.js、site_rig.js）；字盡量用 App 自己的英文
 EN_ONE_JS = [
     ("on ? '停止' : '播放'", "on ? 'Stop' : 'Play'"), ("m.textContent.trim() === '停止'", "m.textContent.trim() === 'Stop'"),
-    ("'載入中…'", "'Loading…'"), ("'四軌都關掉了'", "'All four tracks are off'"), ("'四軌疊在一起了'", "'All four tracks, stacked'"), ("names.join('＋')", "names.join(' + ')"),
-    ("'按一軌打開'", "'Tap a track to turn it on'"), ("'還有 ' + left + ' 軌可以疊上去'", "left + (left === 1 ? ' more track to add' : ' more tracks to add')"),
-    ("'再按一次可以關掉那一軌'", "'Tap a track again to turn it off'"), ("'聲音沒載到，再按一次試試'", "'Couldn’t load the sound. Tap again.'"),
-    ("done ? '復原' : '一鍵混音'", "done ? 'Undo' : 'Mix in One Tap'"), ("done ? '四軌都調好了' : '剛錄完的音量'", "done ? 'All four tracks are set' : 'Just recorded'"),
-    ("done ? '推桿還是可以自己拉' : '按右邊那顆，一次調好'", "done ? 'You can still move the faders yourself' : 'Tap once to set every track'"),
-    ("name + ' 音箱'", "name + ' amp'"), ("on ? '換一顆踏板，或左右換音箱' : '按播放，或直接踩一顆'", "on ? 'Try another pedal, or switch amps' : 'Press play, or step on a pedal'"),
     ("'也像 ' + got.slice(1).join('、')", "'Also like ' + got.slice(1).join(', ')"), ("'六條弦都悶住了，點一格試試'", "'All six strings are muted. Tap a fret.'"),
     ("'認不出名字，照樣能存進這首歌'", "'Can’t name this one, but you can still save it'"),
-    ("LABEL[s] + ' 弦：' + (f < 0 ? '悶弦' : f === 0 ? '空弦' : '按第 ' + f + ' 格')", "LABEL[s] + ' string: ' + (f < 0 ? 'muted' : f === 0 ? 'open' : 'fret ' + f)"),
-    ("base + '–' + (base + WINDOW - 1) + ' 格'", "'Frets ' + base + '–' + (base + WINDOW - 1)"), ("chordNames(f)[0] || '自訂'", "chordNames(f)[0] || 'Custom'"),
-]
-# 伴奏、彈唱兩段（site_next.js）；草稿
-EN_NEXT_JS = [
-    ("on ? '吉他＋' + style().textContent + '伴奏' : '只有一把吉他'", "on ? 'Guitar + ' + style().textContent + ' backing' : 'Just a guitar'"),
-    ("on ? '換一種打法聽聽看' : '按下面那一列，加入伴奏'", "on ? 'Try another beat' : 'Tap the row below to add the backing'"),
+    ("'第 ' + base + ' 品'", "'Fret ' + base"), ("base + '–' + (base + WINDOW - 1) + ' 品'", "'Frets ' + base + '–' + (base + WINDOW - 1)"),  # App
+    ("chordNames(f)[0] || '自訂'", "chordNames(f)[0] || 'Custom'"), ("'自訂「' + bars[at].textContent + '」的按法'", "'Custom Fingering for “' + bars[at].textContent + '”'"),  # App
+    ("say('播放中'", "say('Playing'"), ("'預備拍 ' + n", "'Count-In ' + n"),  # App
+    ("at ? '從第 ' + (at + 1) + ' 小節播' : '從頭播'", "at ? 'Play from Bar ' + (at + 1) : 'Play from Start'"), ("'<i>・</i><span>'", "'<i> · </i><span>'"),
+    ("loading: '載入中…'", "loading: 'Loading…'"), ("'聲音沒載到，再按一次試試'", "'Couldn’t load the sound. Tap again.'"),
+    ("'這個瀏覽器還不能試聽'", "'This browser can’t play the demo yet'"), ("'（開）'", "' (on)'"), ("'（關）'", "' (off)'"),
+    ('aria-label="箱體 ', 'aria-label="Cabinet '), ('aria-label="麥克風"', 'aria-label="Mic"'),
 ]
 EN_TAKE = "Preview"  # 錄音那支手機的錄音名（中文：試聽片段）
-EN_DATA_NAMES = {"吉他": "Guitar", "貝斯": "Bass", "鼓": "Drums", "其他": "Other"}
+EN_DATA_NAMES = {"吉他": "Guitar", "貝斯": "Bass", "鼓": "Drums", "其他": "Other", "伴奏": "Backing"}
 # 編曲四軌、和弦譜（site_home_steps_js.STEPS_JS）
 EN_STEPS_JS = [
     ("'播放'", "'Play'"), ("'載入中…'", "'Loading…'"), ("'載入中，再按取消'", "'Loading. Tap again to cancel.'"),
@@ -123,14 +117,14 @@ _HOME = {
     "用各種方式保存你的靈感": "Save your ideas in any form",
     "記下專屬這首歌的獨特和弦": "and keep the chords unique to each song",
     "想到就先錄，再一軌一軌疊成一首歌。": "Record it the moment it comes to you, then stack it track by track into a song.",
-    "彈一下": "Play Chord", "試試這幾個按法": "Try these fingerings",
-    "點弦換按法，馬上看到這是什麼和弦。": "Tap the strings to change the fingering and see the chord name right away.",
+    "試試這幾個按法": "Try these fingerings", "試聽整個和弦": "Play Chord", "一弦一弦彈": "Play String by String",  # App
+    "點格子換按法，它會認出這是什麼和弦。": "Tap the grid to change the fingering, and it tells you which chord it is.",
     "指板": "Fretboard", "往低把位": "Lower Position", "往高把位": "Higher Position",  # App
     "播放": "Play", "看起來像": "Looks Like",  # App
     # 疊錄
     "多軌疊錄": "Multitrack Overdubs,", "一層一層編出來": "Built Up Layer by Layer",
     "先錄好一軌，貝斯和鼓再慢慢疊上去。": "Record one track first, then add bass and drums when you’re ready.",
-    "還有 3 軌可以疊上去": "3 more tracks to add",
+    "加一軌": "Add Track", "/6 軌": "/6 tracks", "總軌": "Master", "輸出": "Output", "混音": "Mix", "母帶": "Mastering", "回到開頭": "Go to Beginning", "復原": "Undo", "重做": "Redo",  # App
     "示範歌是在電腦上完成的，拆成四軌給你試聽。": "The demo song was produced on a computer and split into four tracks for you to try.",
     "吉他": "Guitar", "貝斯": "Bass", "鼓": "Drums", "其他": "Other",  # App
     # 靈感
@@ -138,8 +132,8 @@ _HOME = {
     "相片": "Photo", "畫一筆": "Draw something", "清除": "Clear", "想到哪一句，先打在這裡": "Type the line before it slips away", "塗鴉板": "Sketch pad", "地上的兩顆效果器踏板": "Two effects pedals on the floor",
     # 和弦譜
     "和弦、歌詞": "Chords and Lyrics,", "完整記在一起": "All in One Place", "找到好聽的按法，也能寫進譜裡。": "Found a fingering you like? Put it right on the chart.",
-    "E 小調 · 81 BPM · 4/4": "E minor · 81 BPM · 4/4", "點一格看怎麼按": "Tap a bar to see the fingering",
-    "第 1 行歌詞": "Lyrics, line 1", "第 2 行歌詞": "Lyrics, line 2", "在這裡寫下第一句歌詞": "Write your first line here", "歌詞": "Lyrics", "試聽這個按法": "Play this fingering",
+    "E 小調 · 81 BPM · 4/4": "E minor · 81 BPM · 4/4", 
+    "第 1 行歌詞": "Lyrics, line 1", "第 2 行歌詞": "Lyrics, line 2", "在這裡寫下第一句歌詞": "Write your first line here", "歌詞": "Lyrics",
     # 錄音
     "錄下來馬上聽": "Record It, Hear It Right Away", "按一下就開始錄": "One tap and you’re recording",
     "鎖住螢幕也不會斷": "Keeps going with the screen locked", "切到別的 App，錄音照樣繼續": "Switch to another app and it’s still recording",
@@ -148,12 +142,12 @@ _HOME = {
     "只存在你這裡": "Stays with you", "你的手機，和你自己的 iCloud": "On your phone and in your own iCloud",
     # 混音
     "一鍵完成": "Mix and Master", "混音與母帶": "in One Tap", "專業成品只需要動動手指": "A polished track without leaving your phone",
-    "剛錄完的音量": "Just recorded", "按右邊那顆，一次調好": "Tap once to set every track", "一鍵混音": "Mix in One Tap",
-    "關掉鼓": "Mute Drums", "只聽鼓": "Solo Drums", "關掉貝斯": "Mute Bass", "只聽貝斯": "Solo Bass", "關掉吉他": "Mute Guitar", "只聽吉他": "Solo Guitar",
-    "關掉其他": "Mute Other", "只聽其他": "Solo Other", "吉他的音量": "Guitar volume", "貝斯的音量": "Bass volume", "鼓的音量": "Drums volume", "其他的音量": "Other volume",
+    "吉他靜音": "Mute Guitar", "貝斯靜音": "Mute Bass", "鼓靜音": "Mute Drums", "其他靜音": "Mute Other", "伴奏靜音": "Mute Backing",
+    "只聽吉他": "Solo Guitar", "只聽貝斯": "Solo Bass", "只聽鼓": "Solo Drums", "只聽其他": "Solo Other", "只聽伴奏": "Solo Backing",
     # 踏板與音箱
     "五十二種踏板": "52 Pedals.", "要哪顆就踩哪顆": "Step on Any of Them.", "接上錄音介面、戴好耳機，半夜也能把音箱開大。": "Plug in an audio interface, put on headphones, and turn the amp up at midnight.",
-    "踩一顆踏板": "Step on a pedal", "上一台音箱": "Previous amp", "下一台音箱": "Next amp", "踏板種類": "Pedal types",
+    "音色": "Tones", "原音": "Bypass",  # App
+    "整排器材": "Signal chain", "換型號": "Change model", "播放位置": "Playback position",
     "15 台音箱": "15 amps", "電吉他十台，貝斯五台": "Ten for electric guitar, five for bass", "52 種踏板": "52 pedals", "電吉他、貝斯和木吉他加起來": "Across electric, bass, and acoustic",
     "12 個音色免費": "12 tones free", "自己換器材、轉旋鈕要 Pro": "Swapping gear and turning knobs is Pro",
     # 工具
@@ -172,7 +166,7 @@ _HOME = {
     "團員也要裝 App 嗎？": "Do my bandmates need the app?", "不用，傳出去的是一般音檔跟和弦譜圖片，在 LINE 點開就能聽、能看。": "No. You send a regular audio file and an image of the chart, so they can open both right in the chat.",
     "手機裡一堆語音備忘錄，搬得過來嗎？": "Can I bring over my voice memos?", "搬得過來。先在語音備忘錄把錄音存到「檔案」，再從和弦備忘錄匯入就好。": "Yes. Save the recording to Files from Voice Memos, then import it in Hum & Chords.",
     "我不彈吉他，用得到嗎？": "What if I don’t play guitar?", "錄音、疊軌、寫歌詞跟和弦都不需要吉他，和弦譜也能用鋼琴的聲音彈給你聽。": "Recording, stacking tracks, and writing lyrics and chords all work without a guitar, and the chart can play back with a piano sound.",
-    "鼓從哪裡來？": "Where do the drums come from?", "節拍器裡有鼓可以跟著彈，要放進歌裡的話，現在得自己錄或匯入音檔。": "The metronome has drum grooves to play along with. To put drums in a song, you record them yourself or import an audio file for now.",
+    "鼓從哪裡來？": "Where do the drums come from?", "按一下「加入伴奏」，鼓和貝斯就照著和弦譜彈。想用自己的鼓，也可以錄一軌，或匯入音檔。": "Tap Add Backing, and drums and bass follow your chord chart. You can also record your own drums or import an audio file.",
     "電吉他怎麼接手機？": "How do I connect an electric guitar?",
     "吉他插進錄音介面，再用 USB-C 線接到 iPhone 15 以後的機型，比較舊的 iPhone 要多一個 Lightning 轉接頭。彈的時候記得戴耳機。":
         "Plug the guitar into an audio interface, then connect it with a USB-C cable to iPhone 15 or later. Older iPhones need a Lightning adapter. Wear headphones while you play.",
@@ -302,13 +296,12 @@ _DOWNLOAD = {
 # 伴奏、彈唱兩段（site_next.py）；草稿
 _NEXT = {
     "按一下": "One Tap Adds", "鼓和貝斯就來了": "Drums and Bass", "照著你寫的和弦譜彈。": "They follow the chord sheet you wrote.",
-    "只有一把吉他": "Just a guitar", "按下面那一列，加入伴奏": "Tap the row below to add the backing", "加入伴奏": "Add Backing", "伴奏": "Backing",
-    "換一種打法": "Choose a beat", "流行": "Pop", "抒情": "Ballad", "搖滾": "Rock",
-    "打開伴奏免費。換打法、換貝斯的彈法、調音量要 Pro。": "Turning the backing on is free. Changing the beat, the bass part, or the levels needs Pro.",
-    "大字譜": "Big Chords,", "邊彈邊看": "Easy to Follow", "手指按哪裡、下一個是什麼，都在同一頁。": "See where your fingers go and what comes next, all on one page.",
-    "按播放，譜會自己往下捲": "Press play and the page scrolls for you", "主歌": "Verse", "副歌": "Chorus", "下一個": "Next", "播放速度": "Playback speed",
-    "每首歌都能開、能對拍，打法固定": "Available on every song, timing included, with a fixed beat", "換打法、換貝斯的彈法、調音量": "Change the beat, bass part, and levels",
-    "彈唱": "Play Along", "整頁大字譜跟著播放往下捲，按法圖就在下面，還能放慢來練": "A full page of big chords that scrolls as you play, with fingerings below. Slow it down to practice.",
+    "加入伴奏": "Add Backing", "伴奏": "Backing", "樣式": "Pattern", "鼓的樣式": "Drum pattern", "流行": "Pop", "抒情": "Ballad", "搖滾": "Rock", "鼓音量": "Drums volume", "貝斯音量": "Bass volume",
+    "伴奏和音量免費。換打法、換貝斯的彈法要 Pro。": "The backing and its levels are free. Changing the beat or the bass part needs Pro.",
+    "看著譜彈唱": "Play and Sing", "手不用離開琴": "Hands on the Guitar", "和弦譜自己往下捲，下一個怎麼按也先給你看。": "The chart scrolls by itself and shows you the next fingering ahead of time.",
+    "主歌": "Verse", "副歌": "Chorus", "下一個": "Next", "播放速度": "Playback speed",
+    "每首歌都能開，鼓和貝斯的音量、對拍都能調": "Available on every song, with drum and bass levels and timing", "換打法、換貝斯的彈法": "Change the beat and the bass part",
+    "彈唱": "Play Along", "和弦譜放大，跟著播放往下捲，按法圖就在下面，還能放慢來練": "Large chords that scroll as you play, with fingerings below. Slow it down to practice.",
     "按一下，鼓和貝斯照著和弦譜彈": "One tap adds drums and bass that follow your chord sheet",
 }
 CATALOG_HOME = {**_NEXT, **_CHROME_TEXT, **_SHARED, **_HOME, **_PRO}

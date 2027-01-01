@@ -7,7 +7,7 @@ from pathlib import Path
 from site_app_screens import pane_phone, stage
 from site_bands import BANDS_CSS, app_scripts
 from site_en_text import (
-    CATALOG_HOME, CATALOG_PAGES, CATALOG_PHONE, EN_APP_JS, EN_DATA_NAMES, EN_HERO_JS, EN_NEXT_JS, EN_ONE_JS, EN_PAGES, EN_STEPS_JS, EN_TAGLINE,
+    CATALOG_HOME, CATALOG_PAGES, CATALOG_PHONE, EN_APP_JS, EN_DATA_NAMES, EN_HERO_JS, EN_ONE_JS, EN_PAGES, EN_STEPS_JS, EN_TAGLINE,
     EN_TAKE, EN_TOOL_CARDS_JS,
 )
 import site_one
@@ -32,8 +32,7 @@ _EN_ONE_CSS = """
 /* 英文句子比中文長：首屏標題允許換行、字小一點 */
 .oc-hero h1 { text-wrap:balance; white-space:normal; font-size:clamp(1.7rem,7vw,3rem); }
 @media (min-width:900px) { .oc-hero h1 { font-size:min(2.6rem,3.3vw); } #stack h2 { font-size:min(2.1rem,2.7vw); } }
-.mx li { grid-template-columns:3.8rem 38px 38px 1fr; }
-@media (max-width:560px) { .mx li { grid-template-columns:3.7rem 34px 34px 1fr; } }
+.ar-panel > * > span { width:4em; }
 """
 _EN_BAR_CSS = "\n.pb-row { grid-template-columns:3.4rem 1fr 4.9rem; }\n"  # Unlimited 比「不限」長，數字那一欄加寬
 
@@ -66,7 +65,7 @@ def build_home_en(write) -> Path:
             + replace_exact(HOME_JS, EN_HERO_JS, "首屏和弦卡程式")
             + replace_exact(TOOL_CARDS_JS, EN_TOOL_CARDS_JS, "工具卡程式")
             + replace_exact(STEPS_JS, EN_STEPS_JS, "編曲與和弦譜程式")
-            + deepen_assets(replace_exact(site_one.JS, EN_ONE_JS + EN_NEXT_JS, "首頁卡片程式")))
+            + deepen_assets(replace_exact(site_one.JS, EN_ONE_JS, "首頁卡片程式")))
     css = COMMON_CSS + BANDS_CSS + HOME_CSS + WELCOME_CSS + TOOL_CARDS_CSS + STEPS_CSS + HOME_PRO_CSS + _EN_BAR_CSS + site_one.CSS + _EN_ONE_CSS
     html = page(title, desc, home_body_en(), root="../", path=EN_DIR, section="home", extra_css=css, tail=tail, lang=EN)
     return write(f"{EN_DIR}index.html", html)
