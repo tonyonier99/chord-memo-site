@@ -2,8 +2,9 @@
 
 - 排法照 RigPage 的 stacked：音色膠囊 → 整排器材 → 一次一顆大器材（左右滑） → 換型號 → 播放列與原音。
 - 型號、旋鈕預設、顏色、現成音色：rig.json，由 App 的 RigCatalog／RigLooks／RigTones 匯出（web版/rig-engine/catalog）。
-- 聲音：App 的效果器核心編成 wasm，在瀏覽器裡當場算（assets/rig/，web版/rig-engine/build.py）；底檔左聲道是還沒進效果器的琴、右聲道是其他樂器。
-- 沒有放：監聽、錄音延遲（網頁上用不到）、木吉他（沒有合適的底檔）。
+- 聲音：App 的效果器核心編成 wasm，在瀏覽器裡當場算（assets/rig/，web版/rig-engine/build.py）；每個音色一段自己編的短曲（rig_loops.json），左聲道是還沒進效果器的琴、右聲道是其他樂器。
+- 三種樂器各自的器材與彈法（2027-01-01 使用者：「不同樂器的效果器要聽到不一樣的吧，你應該分三個樂器去設計，彈奏方式也要變化」）；切換鈕照 App 音色清單上面那一排。
+- 沒有放：監聽、錄音延遲（網頁上用不到）。
 """
 import json
 from pathlib import Path
@@ -12,21 +13,26 @@ from site_icons import icon
 from site_theme import esc
 
 HERE = Path(__file__).resolve().parent
-INSTRUMENTS = ("electric", "bass")
-LOOPS = {"electric": "guitar", "bass": "bass"}   # assets/rig/<名稱>.m4a
-BPM, BEATS = 110, 16
-FILES = ("engine.wasm", "worklet.js", *(f"{n}.m4a" for n in LOOPS.values()))
+LOOPS = json.loads((HERE / "rig_loops.json").read_text(encoding="utf-8"))   # assets/rig/<音色>.m4a
+FILES = ("engine.wasm", "worklet.js", *(f"{n}.m4a" for n in LOOPS))
+
+
+def _rig() -> dict:
+    return json.loads((HERE / "rig.json").read_text(encoding="utf-8"))
 
 
 def _data() -> str:
-    full = json.loads((HERE / "rig.json").read_text(encoding="utf-8"))
+    full = _rig()
     heap = json.loads((HERE / "assets" / "rig" / "engine.json").read_text(encoding="utf-8"))["heap"]
-    mine = [{**i, "loop": LOOPS[i["id"]]} for i in full["instruments"] if i["id"] in INSTRUMENTS]
-    return json.dumps({**full, "instruments": mine, "heap": heap, "bpm": BPM, "beats": BEATS}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
+    missing = [t["id"] for i in full["instruments"] for t in i["tones"] if t["id"] not in LOOPS]
+    if missing:
+        raise SystemExit(f"這些音色還沒有試聽的曲子：{missing}")
+    return json.dumps({**full, "heap": heap, "loops": LOOPS}, ensure_ascii=False, separators=(",", ":")).replace("<", "\\u003c")
 
 
 def card() -> str:
-    return (f'<div class="rp" data-rp><script type="application/json">{_data()}</script>'
+    tabs = "".join(f'<button type="button" aria-pressed="{str(n == 0).lower()}">{esc(i["title"])}</button>' for n, i in enumerate(_rig()["instruments"]))
+    return (f'<div class="rp" data-rp><script type="application/json">{_data()}</script><div class="ar-seg rp-ins" role="group" aria-label="樂器">{tabs}</div>'
             f'<div class="rp-bar"><button type="button" class="rp-tone" aria-haspopup="listbox" aria-expanded="false" aria-label="音色"><i hidden></i><b></b>{icon("chevron.down")}</button><div class="rp-menu" role="listbox" aria-label="音色" hidden></div></div>'
             '<div class="rp-chain" role="group" aria-label="整排器材"><div></div></div>'
             '<div class="rp-stage"><div class="rp-track"></div></div>'

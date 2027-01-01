@@ -1,4 +1,4 @@
-// 器材長相：座標、顏色照 App 的 RigGearViews／RigGlyphs／RigKnob／RigMini（全部向量）。只產生 SVG 字串，不碰畫面與聲音。
+// 器材長相：座標、顏色照 App 的 RigGearViews／RigAcousticView／RigGlyphs／RigKnob／RigMini（全部向量）。只產生 SVG 字串，不碰畫面與聲音。
 window.CMRigArt = (function () {
   var T = 2 * Math.PI, INK = '#1B1D22', WHITE = '#FFFFFF';
   function rgb(h) { return [1, 3, 5].map(function (i) { return parseInt(h.slice(i, i + 2), 16); }); }
@@ -69,6 +69,24 @@ window.CMRigArt = (function () {
   function speaker(x, y, r) { return '<circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="#000" opacity=".22"/><circle cx="' + x + '" cy="' + y + '" r="' + r + '" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2.5"/><circle cx="' + x + '" cy="' + y + '" r="' + r * 0.74 + '" fill="none" stroke="#fff" stroke-opacity=".08" stroke-width="2"/><circle cx="' + x + '" cy="' + y + '" r="' + r * 0.3 + '" fill="#fff" fill-opacity=".13"/>'; }
   function micTrack(single) { var from = single ? 180.5 : 266.5; return { from: from, to: from - (single ? 80 : 76), near: 62, far: 136, min: 2, max: 30 }; }
   function micPlace(p) { return p < 0.28 ? 'Center' : p < 0.68 ? 'Cap Edge' : 'Cone'; }
+  // 木吉他 361×437：琴身（琴頸往左多畫 300）、可以拖的麥克風、下面一塊面板（照 RigAcousticView）
+  var WOOD = '#D8A05C', EDGE = '#7A4A22', BOARD = '#3B2619', BODY = 'M78 124C72 72 92 32 136 34C166 36 176 54 200 50C232 44 246 12 294 14C340 18 356 68 356 124C356 180 340 230 294 234C246 236 232 204 200 198C176 194 166 212 136 214C92 216 72 176 78 124Z', MIC = { from: 262, to: 62, near: 76, far: 164, min: 5, max: 60 };
+  function guitar(lead) {
+    var out = '<path d="' + BODY + '" transform="translate(0 7)" fill="' + dark(WOOD, 0.4) + '"/><path d="' + BODY + '" fill="' + WOOD + '" stroke="' + EDGE + '" stroke-width="5"/><path d="' + BODY + '" fill="none" stroke="#F3DDB4" stroke-opacity=".8" stroke-width="1.6"/><rect x="' + -lead + '" y="97" width="' + (lead + 130) + '" height="54" fill="' + BOARD + '"/>', i;
+    [-298, -247, -197, -150, -106, -65, -27, 8, 40, 68, 94, 118].forEach(function (x) { if (x > -lead) out += '<path d="M' + x + ' 97V151" stroke="#C9CDD4" stroke-width="2.4"/>'; });
+    [[-222, 124], [-173.5, 124], [-85.5, 124], [-9.5, 124], [81, 112], [81, 136]].forEach(function (d) { if (d[0] > -lead) out += '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="4.5" fill="#EFE8DA"/>'; });
+    out += '<circle cx="172" cy="124" r="46" fill="' + EDGE + '"/><circle cx="172" cy="124" r="42" fill="#E9CB93"/><circle cx="172" cy="124" r="37" fill="#2A1A10"/><rect x="250" y="78" width="30" height="92" rx="4" fill="' + BOARD + '"/><path d="M262 98V150" stroke="#F3EEE2" stroke-width="4" stroke-linecap="round"/>';
+    for (i = 0; i < 6; i++) out += '<path d="M' + -lead + ' ' + (104 + i * 8) + 'H262" stroke="#F6EBD6" stroke-width="' + (2.4 - i * 0.25) + '"/>'; return out;
+  }
+  function micHead(x, y, hot, stick) { return '<circle cx="' + x + '" cy="' + y + '" r="42" fill="transparent"/><circle cx="' + x + '" cy="' + y + '" r="34" fill="' + (hot ? '#007AFF' : '#fff') + '" fill-opacity="' + (hot ? 0.28 : 0.12) + '"/><g transform="translate(' + x + ' ' + y + ') rotate(-42)"><rect x="-10" y="16" width="20" height="62" rx="7" fill="' + stick + '"/><rect x="-3" y="30" width="6" height="14" rx="3" fill="#fff" fill-opacity=".25"/><rect x="-15" y="-15" width="30" height="33" rx="13" fill="#DDE1E7"/><path d="M-11 -5H11M-11 3H11M-11 11H11" stroke="#8E95A1" stroke-width="2.4" stroke-linecap="round"/></g>'; }
+  function toggle(x, y, m, on) { return '<g class="ft" data-foot tabindex="0" role="switch" aria-checked="' + on + '" aria-label="' + m.name + '"><rect x="' + (x - 35) + '" y="' + (y - 22) + '" width="70" height="44" fill="transparent"/><rect x="' + (x - 22.5) + '" y="' + (y - 12) + '" width="45" height="24" rx="12" fill="' + (on ? '#34C759' : '#8A8F98') + '"/><circle cx="' + (x + (on ? 10.5 : -10.5)) + '" cy="' + y + '" r="10" fill="#fff"/></g>'; }
+  function acoustic(m, u, text, hot, cab) {
+    var said = (cab.mic < 0.2 ? 'Bridge' : cab.mic < 0.67 ? 'Sound Hole' : '12th Fret') + '　' + Math.round(cab.dist) + ' cm', x = MIC.from + (MIC.to - MIC.from) * cab.mic, y = MIC.near + (MIC.far - MIC.near) * (cab.dist - MIC.min) / (MIC.max - MIC.min);
+    return '<g opacity="' + (u.on ? 1 : 0.5) + '">' + guitar(300) + '<g class="mc" data-mic tabindex="0" role="slider" aria-label="麥克風" aria-valuenow="' + Math.round(cab.mic * 100) + '" aria-valuetext="' + said + '">' + micHead(x.toFixed(1), y.toFixed(1), hot === 'mic', m.id === 'ribbon' ? '#C9CDD4' : '#2B2D33') + '</g>' +
+      '<rect x="0" y="6" width="' + (said.length * 7.2 + 26) + '" height="28" rx="14" fill="#000" fill-opacity=".5"/><text x="12" y="24.6" font-size="13" font-weight="600" fill="#fff">' + said + '</text></g>' +
+      '<g transform="translate(0 262)">' + shell('#3A2C24', 361, 168, 20, 7, 0.4) + '<rect x="12" y="12" width="337" height="144" rx="11" fill="#EFE3CC"/><text class="wide" x="28" y="43" font-size="19" font-weight="800" fill="' + INK + '">' + m.name + '</text>' + toggle(314.5, 36, m, u.on) +
+      '<g opacity="' + (u.on ? 1 : 0.55) + '">' + [0, 1, 2, 3].map(function (k) { return knob(k, 57 + k * 82.4, 94, 23, u.knobs[k], m.k[k][0], text(k), INK, 12.5, 16, hot === k); }).join('') + '</g></g>';
+  }
   // 音箱頭 361×237，箱體接在 241 底下（205 高）
   function amp(m, u, text, hot, cab) {
     var ink = inkOf(m.p), cloth = mix(m.c, '#14161B', 0.62), one = cab.name[0] === '1', t = micTrack(one), i, lines = '', H = 172, mx = t.from + (t.to - t.from) * cab.mic, my = t.near + (t.far - t.near) * (cab.dist - t.min) / (t.max - t.min), id = 'rg-' + m.id;
@@ -85,6 +103,11 @@ window.CMRigArt = (function () {
   }
   var DOTS = { 1: [[16, 10.5, 4.6]], 2: [[10, 10, 3.1], [22, 10, 3.1]], 3: [[8, 9.5, 3.1], [16, 9.5, 3.1], [24, 9.5, 3.1]], 4: [[10, 7.5, 3.1], [22, 7.5, 3.1], [10, 16, 3.1], [22, 16, 3.1]], 5: [[8, 7.5, 2.6], [16, 7.5, 2.6], [24, 7.5, 2.6], [11.5, 15.5, 2.6], [20.5, 15.5, 2.6]], 6: [[8, 7.5, 2.6], [16, 7.5, 2.6], [24, 7.5, 2.6], [8, 15.5, 2.6], [16, 15.5, 2.6], [24, 15.5, 2.6]] };
   // 小圖：音箱 54×48、踏板 32×48
+  var MICS = { dynamic: '<rect x="10" y="16" width="10" height="26" rx="4" fill="#3A3D45"/><rect x="6" y="1" width="18" height="18" rx="9" fill="#A9AFBA"/><path d="M10 7H20M10 12H20" stroke="#5B606B" stroke-width="1.6"/>',
+    ribbon: '<rect x="11" y="31" width="8" height="11" rx="3" fill="#4B505B"/><rect x="6" y="1" width="18" height="30" rx="8" fill="#8D94A1"/><path d="M10 8H20M10 13H20M10 18H20M10 23H20" stroke="#4B505B" stroke-width="1.6"/>',
+    condenser: '<rect x="7" y="21" width="16" height="21" rx="4" fill="#33363E"/><rect x="7" y="1" width="16" height="20" rx="7" fill="#C9CDD4"/><path d="M10 7H20M10 12H20" stroke="#7D8490" stroke-width="1.6"/>' };
+  function miniMic(m, h) { return '<svg width="' + (h * 30 / 44).toFixed(1) + '" height="' + h + '" viewBox="0 0 30 44" aria-hidden="true">' + MICS[m.id] + '</svg>'; }
+  function miniGuitar(on, h) { return '<svg width="' + h * 1.125 + '" height="' + h + '" viewBox="0 0 54 48" aria-hidden="true"><g transform="translate(-6 0) scale(.166 .193)">' + (on ? guitar(0) : '<path d="' + BODY + '" fill="#D3D4DA"/><rect x="30" y="97" width="100" height="54" fill="#D3D4DA"/><circle cx="172" cy="124" r="40" fill="#A3A5AE" opacity=".5"/>') + '</g></svg>'; }
   function mini(m, on, h) {
     var off = '#D3D4DA', gray = '#A3A5AE', c = on ? m.c : off, box = ' stroke="#fff" stroke-opacity=".2"';
     if (m.p) return '<svg width="' + h * 1.125 + '" height="' + h + '" viewBox="0 0 54 48" aria-hidden="true"><rect x=".5" y=".5" width="53" height="16.5" rx="4" fill="' + c + '"' + box + '/><rect x="4" y="3.5" width="46" height="10" rx="2" fill="' + (on ? m.p : gray) + '" opacity="' + (on ? 1 : 0.35) + '"/>' + (on ? [10, 18.5, 27, 35.5, 44].map(function (x) { return '<circle cx="' + x + '" cy="8.5" r="2.4" fill="' + inkOf(m.p) + '"/>'; }).join('') : '') +
@@ -93,5 +116,5 @@ window.CMRigArt = (function () {
     return '<svg width="' + h / 1.5 + '" height="' + h + '" viewBox="0 0 32 48" aria-hidden="true"><rect x=".5" y=".5" width="31" height="47" rx="6" fill="' + c + '"' + box + '/><g fill="' + ink + '">' + DOTS[m.k.length].map(function (p) { return '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '"/>'; }).join('') + '</g>' +
       glyph(m.g, 5.5, (two ? 27 : 25) - gh / 2, 21, gh, ink, 2) + '<circle cx="16" cy="39" r="5" fill="' + (on ? '#F1F2F4' : gray) + '" opacity="' + (on ? 1 : 0.5) + '"/></svg>';
   }
-  return { pedal: pedal, amp: amp, mini: mini, micTrack: micTrack, PEDAL: [269, 436], AMP: [361, 446] };
+  return { pedal: pedal, amp: amp, acoustic: acoustic, mini: mini, miniMic: miniMic, miniGuitar: miniGuitar, micTrack: micTrack, ACOUSTIC_MIC: MIC, PEDAL: [269, 436], AMP: [361, 446], GUITAR: [361, 437] };
 })();

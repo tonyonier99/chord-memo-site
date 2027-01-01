@@ -1,0 +1,86 @@
+{
+ "clean": {
+  "ins": "electric",
+  "bpm": 92,
+  "beats": 16,
+  "gain": 0.648,
+  "band": 1.009
+ },
+ "crunch": {
+  "ins": "electric",
+  "bpm": 116,
+  "beats": 16,
+  "gain": 0.801,
+  "band": 0.688
+ },
+ "lead": {
+  "ins": "electric",
+  "bpm": 84,
+  "beats": 16,
+  "gain": 0.596,
+  "band": 1.14
+ },
+ "wall": {
+  "ins": "electric",
+  "bpm": 96,
+  "beats": 16,
+  "gain": 0.815,
+  "band": 0.668
+ },
+ "round": {
+  "ins": "bass",
+  "bpm": 88,
+  "beats": 16,
+  "gain": 0.928,
+  "band": 0.708
+ },
+ "pick": {
+  "ins": "bass",
+  "bpm": 126,
+  "beats": 16,
+  "gain": 0.942,
+  "band": 0.565
+ },
+ "grit": {
+  "ins": "bass",
+  "bpm": 100,
+  "beats": 16,
+  "gain": 1.183,
+  "band": 0.406
+ },
+ "octave": {
+  "ins": "bass",
+  "bpm": 80,
+  "beats": 16,
+  "gain": 0.753,
+  "band": 0.85
+ },
+ "strum": {
+  "ins": "acoustic",
+  "bpm": 104,
+  "beats": 16,
+  "gain": 0.444,
+  "band": 1.644
+ },
+ "fingerstyle": {
+  "ins": "acoustic",
+  "bpm": 84,
+  "beats": 16,
+  "gain": 0.757,
+  "band": 0.467
+ },
+ "wide": {
+  "ins": "acoustic",
+  "bpm": 72,
+  "beats": 16,
+  "gain": 0.424,
+  "band": 0.73
+ },
+ "shimmer": {
+  "ins": "electric",
+  "bpm": 76,
+  "beats": 16,
+  "gain": 0.446,
+  "band": 1.788
+ }
+}

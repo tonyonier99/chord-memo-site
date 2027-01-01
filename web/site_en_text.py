@@ -127,6 +127,7 @@ _HOME = {
     "加一軌": "Add Track", "/6 軌": "/6 tracks", "總軌": "Master", "輸出": "Output", "混音": "Mix", "母帶": "Mastering", "回到開頭": "Go to Beginning", "復原": "Undo", "重做": "Redo",  # App
     "示範歌是在電腦上完成的，拆成四軌給你試聽。": "The demo song was produced on a computer and split into four tracks for you to try.",
     "吉他": "Guitar", "貝斯": "Bass", "鼓": "Drums", "其他": "Other",  # App
+    "電吉他": "Electric Guitar", "木吉他": "Acoustic Guitar", "樂器": "Instrument",  # App
     # 靈感
     "隨時捕捉靈感": "Capture Ideas Anytime", "文字、聲音、塗鴉、相片，": "Text, voice, sketches, and photos,", "都收在同一首歌裡。": "all kept in the same song.",
     "相片": "Photo", "畫一筆": "Draw something", "清除": "Clear", "想到哪一句，先打在這裡": "Type the line before it slips away", "塗鴉板": "Sketch pad", "地上的兩顆效果器踏板": "Two effects pedals on the floor",
