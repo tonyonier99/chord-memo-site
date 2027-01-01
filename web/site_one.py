@@ -49,7 +49,7 @@ def board() -> str:
     return (f'<div class="bd" data-board><div class="bd-h"><button type="button" data-shift="-1" aria-label="往低把位">{icon("chevron.left")}</button><p><b></b><small></small></p>'
             f'<button type="button" data-shift="1" aria-label="往高把位">{icon("chevron.right")}</button></div><div class="bd-g" role="group" aria-label="指板"></div>'
             '<div class="bd-o"><p aria-live="polite"><small>看起來像</small><b></b><span></span></p><div class="bd-p">'
-            f'<button type="button" data-hit="all" aria-label="試聽整個和弦" title="試聽整個和弦">{icon("play.fill")}</button><button type="button" data-hit="each" aria-label="一弦一弦彈" title="一弦一弦彈">{icon("arrow.down.to.line")}</button></div></div></div>')
+            f'<button type="button" data-hit="all">{icon("play.circle.fill")}<span>試聽整個和弦</span></button><button type="button" data-hit="each">{icon("arrow.down.to.line")}<span>一弦一弦彈</span></button></div></div></div>')
 
 
 def hero() -> str:
